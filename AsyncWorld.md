@@ -10,19 +10,19 @@ AsyncWorld 实现了 Bukkit 世界接口，这能够让你异步访问世界或�
 TaskManager.IMP.async(new Runnable() {
     @Override
     public void run() {
-        // Create or load a world async with the provided WorldCreator settings
+        // 使用给定的世界创建设定异步创建或读取世界
         AsyncWorld world = AsyncWorld.create(new WorldCreator("MyWorld"));
-        // AsyncWorld world = AsyncWorld.wrap(bukkitWorld); // Or wrap existing world
+        // AsyncWorld world = AsyncWorld.wrap(bukkitWorld); // 或是封包已存在的世界
         Block block = world.getBlockAt(0, 0, 0);
         block.setType(Material.BEDROCK);
-        // When you are done
+        // 在你完成更改之后，请写入
         world.commit();
     }
 });
 ```
-Source: https://github.com/boy0001/FastAsyncWorldedit/tree/master/bukkit0/src/main/java/com/boydti/fawe/bukkit/wrapper
+资源文件： https://github.com/boy0001/FastAsyncWorldedit/tree/master/bukkit0/src/main/java/com/boydti/fawe/bukkit/wrapper
 
-### Notes on async performance
-https://github.com/boy0001/FastAsyncWorldedit/wiki/Notes-on-async-performance
-And:
-https://github.com/boy0001/FastAsyncWorldedit/wiki/Fawe-TaskManager#sync-task
+### 一些关于异步性能的相关提示
+https://github.com/c7w/FastAsyncWorldedit/wiki/Notes-on-async-performance
+以及：
+https://github.com/c7w/FastAsyncWorldedit/wiki/Fawe-TaskManager#sync-task
