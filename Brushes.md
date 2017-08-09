@@ -1,19 +1,19 @@
-### Overview
-FAWE has brush tools that allow you to build and draw from far away. When you enable a brush, it gets bound to your currently held item. You can have different tools bound to different items and up to two brushes bound to a single item.
+### 总览
+FAWE 拥有能够让你在远处建筑或涂画的笔刷工具。当你启用了一个笔刷之后，笔刷就会绑定在你当前持有的物品上，你可以将不同的工具绑定在不同类型的物品上，单个物品最多绑定两个笔刷。
 
-### Equipping a brush:
-Bind to any click:
+### 装备上你的笔刷：
+绑定到任意点击上：
 `/br <brush>`        
-Equip it to right click:
+绑定到右键点击上：
 `/br primary <brush>`    
-Equip in to left click:
+绑定到左键点击上：
 `/br secondary <brush>`    
 
-### Changing brush settings
- - [`/mat <pattern>`](https://github.com/boy0001/FastAsyncWorldedit/wiki/WorldEdit-and-FAWE-patterns) - Patterns decide what is placed      
- - [`/mask <mask>`](https://github.com/boy0001/FastAsyncWorldedit/wiki/WorldEdit---FAWE-mask-list) - A destination mask decides if a block should be changed    
- - [`/smask <mask>`](https://github.com/boy0001/FastAsyncWorldedit/wiki/WorldEdit---FAWE-mask-list) - A source mask changes if a block can be placed      
- - [`/targetmask <mask>`](https://github.com/boy0001/FastAsyncWorldedit/wiki/WorldEdit---FAWE-mask-list) - What blocks are targeted by the brush. The default mask is `!air`     
+### 修改笔刷设置
+ - [`/mat <pattern>`](https://github.com/boy0001/FastAsyncWorldedit/wiki/WorldEdit-and-FAWE-patterns) - 修改放置方块的模型
+ - [`/mask <mask>`](https://github.com/boy0001/FastAsyncWorldedit/wiki/WorldEdit---FAWE-mask-list) - 修改应该改变的方块的蒙版类型
+ - [`/smask <mask>`](https://github.com/boy0001/FastAsyncWorldedit/wiki/WorldEdit---FAWE-mask-list) - 如果方块可以放置的话源模板的改变
+ - [`/targetmask <mask>`](https://github.com/boy0001/FastAsyncWorldedit/wiki/WorldEdit---FAWE-mask-list) - 能够被笔刷作为目标的方块，默认值是 `!air`     
  - [`/transform <transform>`](https://github.com/boy0001/FastAsyncWorldedit/wiki/Transforms) - A transform changes where the blocks are placed   
  - `/range <range>` - The distance you can use the brush at   
  - `/size <size>` - The size of the brush (e.g. radius 10 sphere)     
