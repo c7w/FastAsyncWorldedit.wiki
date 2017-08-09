@@ -1,4 +1,4 @@
-Something sorta exists resembling a Job API.
+一些类似于 Job API 的东西。
 
 ### [SetQueue](https://github.com/boy0001/FastAsyncWorldedit/blob/master/core/src/main/java/com/boydti/fawe/util/SetQueue.java)
 This class is a queue of local queues. Each local queue is a queue of chunk changes, and may have an associated EditSession which may have an associated player. 
