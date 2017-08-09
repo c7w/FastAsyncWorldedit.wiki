@@ -29,8 +29,8 @@ FAWE 拥有能够让你在远处建筑或涂画的笔刷工具。当你启用了
  - 2 = 定位一点，距离由自地面算起的高度决定
  - 3 = 定位方块的面
 
-### Add brush actions
-Use the mouse wheel to change brush behavior
+### 增加笔刷行为
+使用你的鼠标滚轮来改变笔刷表现
  - `/br scroll clipboard <file|folder|asset url>`      
  - `/br scroll mask <mask1> <mask2...>`      
  - `/br scroll pattern <mat1> <mat2...>`      
@@ -38,19 +38,19 @@ Use the mouse wheel to change brush behavior
  - `/br scroll size`      
  - `/br scroll target`      
 
-### Resetting a brush
-Crouch (`shift`) and click to reset a brush.   
-This will for example, clear the clipboard of the copypaste brush, and reset the points in the spline brush.
+### 重设笔刷
+潜行（`shift`）然后点击来重设笔刷。
+这将会，举个例子，清除你的粘贴笔刷的剪切板，或者重设你的曲线笔刷的相关点。
 
-### Visualize the brush
-With FAWE you can visualize how the brush will change blocks:
+### 显现笔刷的范围
+使用 FAWE 你能够显现出笔刷将会怎么改变方块：
 `/br vis <0-2>`    
- - 0 = No visualization
- - 1 = Single point
- - 2 = All block changes are visualized     
+ - 0 = 不显现
+ - 1 = 显现单个点
+ - 2 = 所有将会改变的方块全部显现    
 
-Video: https://www.youtube.com/watch?v=xX-MTSLoNXw    
-Pic: https://i.imgur.com/J2g6Qfn.jpg    
+视频： https://www.youtube.com/watch?v=xX-MTSLoNXw    
+图片： https://i.imgur.com/J2g6Qfn.jpg    
 
-### Brushes:
-[For a list of brushes, visit the command page.](https://github.com/boy0001/FastAsyncWorldedit/wiki/Commands#brush-commands-)
+### 笔刷：
+[要想列出所有笔刷的话，请查看命令页面。](https://github.com/c7w/FastAsyncWorldedit/wiki/Commands#brush-commands-)
