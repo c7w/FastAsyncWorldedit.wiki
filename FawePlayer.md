@@ -1,6 +1,6 @@
-To get a new Player use `FawePlayer.wrap(player, uuid, username, etc)`
+要想得到new Player的话请使用 `FawePlayer.wrap(玩家, uuid, 用户名, 等等)`
 
-Here are the methods
+这里是方法
  - getWorld
  - getLocation
  - sendTitle
@@ -26,4 +26,4 @@ Here are the methods
  - runIfFree
  - runAsyncIfFree
  
-See: https://github.com/boy0001/FastAsyncWorldedit/blob/master/core/src/main/java/com/boydti/fawe/object/FawePlayer.java
+请查看： https://github.com/boy0001/FastAsyncWorldedit/blob/master/core/src/main/java/com/boydti/fawe/object/FawePlayer.java
