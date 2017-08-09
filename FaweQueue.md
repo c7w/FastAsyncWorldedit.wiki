@@ -1,29 +1,29 @@
-### Disclaimer
-The FaweQueue is the most basic class for modifying the world, and can be fast if used properly. I recommend using Operations/[EditSession](https://github.com/boy0001/FastAsyncWorldedit/wiki/WorldEdit-EditSession) instead since they simplify a lot of abstract tasks and will usually offer better performance than a naive approach with the FaweQueue. There's also the [AsyncWorld](https://github.com/boy0001/FastAsyncWorldedit/wiki/AsyncWorld) if you are more comfortable with the Bukkit API.
+### 免责声明
+FaweQueue 是修改世界最基础的类，当正确使用时处理速度很快。但替代使用这个，我推荐使用 Operations 或[EditSession](https://github.com/boy0001/FastAsyncWorldedit/wiki/WorldEdit-EditSession)，因为它们可以将很抽象的任务简化，并且相对于FaweQueue的普通方法而言，它们可以提供更好的表现。如果你想让更能适应 Bukkit API 的话，你也可以使用 [AsyncWorld](https://github.com/boy0001/FastAsyncWorldedit/wiki/AsyncWorld) 。
 
-### The FaweQueue
-The FaweQueue is a basic queue for modifying the world from async threads
- - Use it to modify whole chunks or individual blocks efficiently
- - See EditSession or AsyncWorld which will be easier to use but slower
- - If you need more control, the queue can usually be casted to NMSMappedFaweQueue.
+### FaweQueue
+FaweQueue 是从异步线程中修改世界的基础队列
+ - 使用它有效率地修改整个区块或其中的个别方块
+ - 查看 EditSession 或 AsyncWorld ，这些使用起来更简单，但是速度会慢些
+ - 如果你想控制更多的话，队列（queue）能够强制转换为 NMSMappedFaweQueue.
 
 ```Java
-// Auto queuing will mean blocks start to place before it is flushed
+// 自动进入队列意味着方块会在它们被刷新之前开始放置
 FaweQueue queue = FaweAPI.createQueue(worldName, autoQueue);
 queue.setBlock(0, 0, 0, id, data);
 queue.setBiome(0, 0, biome);
-// Set entire chunks
+// 设置整个区块
 FaweChunk<?> chunk = queue.getFaweChunk(5, 5);
 chunk.fill(id, data);
 chunk.addToQueue();
-// Repeat the same for position
+// 为位置重复相同任务
 chunk = chunk.copy(true);
 chunk.setLoc(queue, 5, 6);
 chunk.addToQueue();
 ```
 
-### NMS methods
-Further methods are available for supported platforms. You can cast the `FaweQueue` to an `NMSMappedFaweQueue` to access these.
-More info:
-https://github.com/boy0001/FastAsyncWorldedit/wiki/Light-API
+### NMS 方法
+对于一些支持的平台也有更多方法。你可以通过将 `FaweQueue` 类型来强制转换为 `NMSMappedFaweQueue` 来访问这些。
+更多信息：
+https://github.com/c7w/FastAsyncWorldedit/wiki/Light-API
 
