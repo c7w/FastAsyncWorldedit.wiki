@@ -1,6 +1,6 @@
-With FAWE installed, you can register a new ClipboardFormat through the API
+FAWE 安装之后，你就能使用 API 来注册一个新的 ClipboardFormat 了
 ```Java
- // (name of format, aliases...)
+ // （格式的名字，别名……）
 ClipboardFormat.addFormat(new AbstractClipboardFormat("CUSTOM", "custom") {
     @Override
     public ClipboardReader getReader(InputStream inputStream) throws IOException {
@@ -14,7 +14,7 @@ ClipboardFormat.addFormat(new AbstractClipboardFormat("CUSTOM", "custom") {
 
     @Override
     public boolean isFormat(File file) {
-        // Return true if this file is using the format (usually just check the extension)
+        // 如果这个文件使用这个格式的话就返回 true （通常只会检查扩展名）
         return file.getName().endsWith(".custom");
     }
 
@@ -25,4 +25,4 @@ ClipboardFormat.addFormat(new AbstractClipboardFormat("CUSTOM", "custom") {
 });
 ```
 
-The format will then be usable ingame: `//schem load <format> <file>`
+然后格式就可以在游戏中使用了： `//schem load <format> <file>`
