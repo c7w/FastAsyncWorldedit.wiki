@@ -10,24 +10,24 @@ FAWE 拥有能够让你在远处建筑或涂画的笔刷工具。当你启用了
 `/br secondary <brush>`    
 
 ### 修改笔刷设置
- - [`/mat <pattern>`](https://github.com/boy0001/FastAsyncWorldedit/wiki/WorldEdit-and-FAWE-patterns) - 修改放置方块的模型
- - [`/mask <mask>`](https://github.com/boy0001/FastAsyncWorldedit/wiki/WorldEdit---FAWE-mask-list) - 修改应该改变的方块的蒙版类型
- - [`/smask <mask>`](https://github.com/boy0001/FastAsyncWorldedit/wiki/WorldEdit---FAWE-mask-list) - 如果方块可以放置的话源模板的改变
- - [`/targetmask <mask>`](https://github.com/boy0001/FastAsyncWorldedit/wiki/WorldEdit---FAWE-mask-list) - 能够被笔刷作为目标的方块，默认值是 `!air`     
- - [`/transform <transform>`](https://github.com/boy0001/FastAsyncWorldedit/wiki/Transforms) - A transform changes where the blocks are placed   
- - `/range <range>` - The distance you can use the brush at   
- - `/size <size>` - The size of the brush (e.g. radius 10 sphere)     
- - `/none` - Unbind tool    
-Use the `-h` flag to change the settings for your offhand brush. 
+ - [`/mat <pattern>`](https://github.com/c7w/FastAsyncWorldedit/wiki/WorldEdit-and-FAWE-patterns) - 修改放置方块的模型
+ - [`/mask <mask>`](https://github.com/c7w/FastAsyncWorldedit/wiki/WorldEdit---FAWE-mask-list) - 修改应该改变的方块的蒙版类型
+ - [`/smask <mask>`](https://github.com/c7w/FastAsyncWorldedit/wiki/WorldEdit---FAWE-mask-list) - 如果方块可以放置的话源模板的改变
+ - [`/targetmask <mask>`](https://github.com/c7w/FastAsyncWorldedit/wiki/WorldEdit---FAWE-mask-list) - 能够被笔刷作为目标的方块，默认值是 `!air`     
+ - [`/transform <transform>`](https://github.com/c7w/FastAsyncWorldedit/wiki/Transforms) - 放置方块处的变换式
+ - `/range <range>` - 你能够使用笔刷的距离
+ - `/size <size>` - 你的笔刷的大小（如：半径为10的球体）    
+ - `/none` - 取消工具的绑定
+使用 `-h` 标志来改变你副手中笔刷的相关设定。
 
-### Change brush targeting
-You can change the target mode to assist building in different areas (air, walls, ground etc.)
-Changing the `//brush range` can also be useful.    
+### 改变笔刷的目标位置
+你可以改变笔刷对目标定位的相关设置来符合在不同区域建筑的需要（空气，墙，地面等等）
+改变 `//brush range` 也会很有用。 
 `/br target <0-3>`      
- - 0 = Target block
- - 1 = Target point directly ahead, distance depends on pitch
- - 2 = Target point, distance depends on height from ground
- - 3 = Target block face
+ - 0 = 定位方块
+ - 1 = 定位直接指向的方块，距离由 Pitch 决定
+ - 2 = 定位一点，距离由自地面算起的高度决定
+ - 3 = 定位方块的面
 
 ### Add brush actions
 Use the mouse wheel to change brush behavior
