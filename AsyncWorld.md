@@ -1,10 +1,10 @@
-The AsyncWorld implements the Bukkit World interface and allows you to asynchronously access or make changes to the world. 
- - Most objects obtained from an instance can be used async (location, block, chunk etc.)
- - Only block and biome manipulation is optimized for the queue
- - Other operations will be slower when used async
- - You can use `AsyncWorld.create(...)` to load a world async
+AsyncWorld 实现了 Bukkit 世界接口，这能够让你异步访问世界或做出改变。
+ - 很多对象都能从接口中获得，可以被异步使用（坐标，方块，区块等等）
+ - 只有对方块和生物群系的操控才能优化队列
+ - 其他操作在使用异步时只会变得更慢
+ - 你可以使用 `AsyncWorld.create(...)` 来异步读取某个世界
 
-Note: The AsyncWorld class is only present in `FastAsyncWorldEdit-bukkit`, not the API.
+请注意： AsyncWorld 类只存在于 `FastAsyncWorldEdit-bukkit` ，而不是 API 中。
 
 ```Java
 TaskManager.IMP.async(new Runnable() {
