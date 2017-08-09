@@ -1,5 +1,5 @@
 # `FastAsyncWorldEdit`
-> FAWE 是一款 WorldEdit 插件的附属插件，它改变了 WorldEdit 插件中大量核心类，彻底的改变了原插件的表现，为其增加了大量的新功能。
+> FAWE 是一款 WorldEdit 插件的附属插件，它改变了 WorldEdit 插件中大量核心类，彻底的提升了原插件的性能，为其增加了大量的新功能。
 
 ### - [**`> 安装 <`**](https://github.com/c7w/FastAsyncWorldedit/releases)
 ### - **`> 聊天 `**[`IRC`](http://webchat.esper.net/?nick=&channels=IntellectualCrafters&fg_color=000&fg_sec_color=000&bg_color=FFF)`|`[`Discord`](https://discord.gg/ngZCzbU)`|`[`Gitter`](https://gitter.im/PlotSquared/Lobby?utm_source=share-link&utm_medium=link&utm_campaign=share-link)` | `[`Spigot Forums`](https://www.spigotmc.org/threads/fast-async-worldedit.100104/)**` <`**
@@ -10,7 +10,7 @@
 ### - [**`> 教程 <`**](https://github.com/c7w/FastAsyncWorldedit/wiki/Tutorials)
 ### - [**`> 汇报问题/特性 <`**](https://github.com/c7w/FastAsyncWorldedit/issues/new)
 
-## Supported platforms
+## 目前支持的平台
 > PC: SP/MP, MCPE: MP
 
  - CraftBukkit
@@ -21,8 +21,8 @@
  - Sponge
  - Nukkit
 
-## Region restrictions:
-> The following plugins are supported:
+## 区域限制：
+> 当前支持下列区域插件：
 
  - WorldGuard
  - Towny
@@ -34,17 +34,17 @@
  - PlotSquared
  - PlotMe
 
-> Disable in the config, or bypass with `/wea` or `fawe.bypass`
+> 你可以在配置中禁用本项，也可以使用 `/wea` 或者 `fawe.bypass` 来跳过检查
 
-## Logging and Rollback
-> Enable `use-disk` and `use-database` in the `config.yml` to use the in built FAWE logging/rollback. Alternatively, the following third party plugins are supported with [BlocksHub](https://www.spigotmc.org/resources/blockshub.331/) installed.
+## 记录与回滚操作
+> 请在 `config.yml` 中启用 `use-disk` 和 `use-database` 来使用 FAWE 插件开发中的记录与回滚操作。作为记录选项，在安装 [BlocksHub](https://www.spigotmc.org/resources/blockshub.331/) 插件后就支持下列的记录插件了。
 
  - CoreProtect
  - LogBlock
  - Prism
  - HawkEye
 
-> It is safe to give normal players access to FAWE rollback. To bypass logging use `//fast`
+> 给予普通玩家使用 FAWE 回滚操作的权限是安全的，要想跳过记录请使用 `//fast`
 
 ## Metrics
 [![IMAGE ALT TEXT](http://i.mcstats.org/FastAsyncWorldEdit/Global+Statistics.borderless.png)](http://www.mcstats.org/plugin/FastAsyncWorldEdit)
