@@ -1,16 +1,18 @@
-# Need help?
-If you need help coding anything, feel free to hop on [IRC](http://webchat.esper.net/?nick=&channels=IntellectualCrafters&fg_color=000&fg_sec_color=000&bg_color=FFF).
+# 需要帮助？
+如果你在写代码这方面需要帮助的话，请随意在 [IRC](http://webchat.esper.net/?nick=&channels=IntellectualCrafters&fg_color=000&fg_sec_color=000&bg_color=FFF) 这里询问。
 
-# Porting WorldEdit API code to FAWE
-Firstly, FAWE isn't meant to modify the behavior of the WorldEdit API. Existing code should run faster simply by having FAWE installed. Porting code (which is using the WorldEdit API) to work async is as easy as putting it in an async thread (e.g. With the bukkit scheduler).
+# 移植 WorldEdit API 的代码到 FAWE 中
+首先，FAWE 不会修改 WorldEdit API 的表现，不过安装 FAWE 之后已经存在的代码会运行的更快。
 
-That said, the FAWE API offers additional functionality not already available in WorldEdit. Below are some examples for WorldEdit and FAWE:
+使代码（使用 WorldEdit API的相关代码）异步工作和将它放入异步线程中一样简单（例如：使用Bukkit 的 scheduler）。
+
+即便如此，FAWE API 也提供了目前 WorldEdit 所不能做到的一些额外功能。下面是一些 WorldEdit 和 FAWE 的例子：
 
 # Maven
-Repository: `http://ci.athion.net/job/FastAsyncWorldEdit/ws/mvn/`  
-Dependency: `com.boydti:fawe-api:<version>` or `com.boydti:fawe-api:latest`    
+储存库（Repository）： `http://ci.athion.net/job/FastAsyncWorldEdit/ws/mvn/`  
+前置（Dependency）： `com.boydti:fawe-api:<version>` 或 `com.boydti:fawe-api:latest`    
 # Gradle
-You can compile FAWE with gradle, which is included with this repository:
+你能够使用Gradle来为FAWE编码，它已经在本储存库中了：
 ```
 $ gradlew setupDecompWorkspace
 $ gradlew build
