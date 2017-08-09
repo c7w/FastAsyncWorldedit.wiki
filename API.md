@@ -18,45 +18,45 @@ $ gradlew setupDecompWorkspace
 $ gradlew build
 ```
 ### 线程
- - [FAWE 的性能提示](https://github.com/boy0001/FastAsyncWorldedit/wiki/Some-tips-when-using-the-FAWE-API)
- - [使用 FAWE TaskManager 来运行同步/异步任务](https://github.com/boy0001/FastAsyncWorldedit/wiki/Fawe-TaskManager#sync-task)
- - [使用 FAWE TaskBuilder 来分离复杂任务](https://github.com/boy0001/FastAsyncWorldedit/wiki/TaskBuilder)
+ - [FAWE 的性能提示](https://github.com/c7w/FastAsyncWorldedit/wiki/Some-tips-when-using-the-FAWE-API)
+ - [使用 FAWE TaskManager 来运行同步/异步任务](https://github.com/c7w/FastAsyncWorldedit/wiki/Fawe-TaskManager#sync-task)
+ - [使用 FAWE TaskBuilder 来分离复杂任务](https://github.com/c7w/FastAsyncWorldedit/wiki/TaskBuilder)
 
 ### 玩家
- - [FawePlayer](https://github.com/boy0001/FastAsyncWorldedit/wiki/FawePlayer)
- - [WorldEdit 玩家](https://github.com/boy0001/FastAsyncWorldedit/wiki/WorldEdit-World-Player)
- - [玩家任务 API](https://github.com/boy0001/FastAsyncWorldedit/wiki/Jobs-API)
- - [玩家进度 API](https://github.com/boy0001/FastAsyncWorldedit/wiki/Progress-API)
- - [玩家区域限制](https://github.com/boy0001/FastAsyncWorldedit/wiki/Region-restriction-API)
+ - [FawePlayer](https://github.com/c7w/FastAsyncWorldedit/wiki/FawePlayer)
+ - [WorldEdit 玩家](https://github.com/c7w/FastAsyncWorldedit/wiki/WorldEdit-World-Player)
+ - [玩家任务 API](https://github.com/c7w/FastAsyncWorldedit/wiki/Jobs-API)
+ - [玩家进度 API](https://github.com/c7w/FastAsyncWorldedit/wiki/Progress-API)
+ - [玩家区域限制](https://github.com/c7w/FastAsyncWorldedit/wiki/Region-restriction-API)
 
 ### 异步修改世界（或是读取世界）
- - [Anvil API](https://github.com/boy0001/FastAsyncWorldedit/wiki/Anvil-API)
- - [WorldEdit 世界](https://github.com/boy0001/FastAsyncWorldedit/wiki/WorldEdit-World-Player)
- - [EditSession](https://github.com/boy0001/FastAsyncWorldedit/wiki/WorldEdit-EditSession)
- - [Bukkit API 封包器](https://github.com/boy0001/FastAsyncWorldedit/wiki/AsyncWorld)
- - [FaweQueue](https://github.com/boy0001/FastAsyncWorldedit/wiki/FaweQueue)
+ - [Anvil API](https://github.com/c7w/FastAsyncWorldedit/wiki/Anvil-API)
+ - [WorldEdit 世界](https://github.com/c7w/FastAsyncWorldedit/wiki/WorldEdit-World-Player)
+ - [EditSession](https://github.com/c7w/FastAsyncWorldedit/wiki/WorldEdit-EditSession)
+ - [Bukkit API 封包器](https://github.com/c7w/FastAsyncWorldedit/wiki/AsyncWorld)
+ - [FaweQueue](https://github.com/c7w/FastAsyncWorldedit/wiki/FaweQueue)
 
 ### NBT 与格式
- - [剪切板的粘贴](https://github.com/boy0001/FastAsyncWorldedit/wiki/Pasting-a-schematic)
- - [NBT 代码相关 API](https://github.com/boy0001/FastAsyncWorldedit/wiki/NBT-stream-API)
- - [自定义剪切板格式](https://github.com/boy0001/FastAsyncWorldedit/wiki/Clipboard-API)
- - [恢复错误的 NBT](https://github.com/boy0001/FastAsyncWorldedit/wiki/Recovering-corrupt-NBT-files-(MCA-Schematic-etc.))
+ - [剪切板的粘贴](https://github.com/c7w/FastAsyncWorldedit/wiki/Pasting-a-schematic)
+ - [NBT 代码相关 API](https://github.com/c7w/FastAsyncWorldedit/wiki/NBT-stream-API)
+ - [自定义剪切板格式](https://github.com/c7w/FastAsyncWorldedit/wiki/Clipboard-API)
+ - [恢复错误的 NBT](https://github.com/c7w/FastAsyncWorldedit/wiki/Recovering-corrupt-NBT-files-(MCA-Schematic-etc.))
 
 ### NMS 相关概念
- - [Light API](https://github.com/boy0001/FastAsyncWorldedit/wiki/Light-API)
- - [NMSMappedFaweQueue](https://github.com/boy0001/FastAsyncWorldedit/wiki/FaweQueue#nms-methods)    
- - [发包](https://github.com/boy0001/FastAsyncWorldedit/wiki/Packet-sending)
+ - [Light API](https://github.com/c7w/FastAsyncWorldedit/wiki/Light-API)
+ - [NMSMappedFaweQueue](https://github.com/c7w/FastAsyncWorldedit/wiki/FaweQueue#nms-methods)    
+ - [发包](https://github.com/c7w/FastAsyncWorldedit/wiki/Packet-sending)
 
 ### 网页
- - [网页 API](https://github.com/boy0001/FastAsyncWorldedit/wiki/Web-API)
+ - [网页 API](https://github.com/c7w/FastAsyncWorldedit/wiki/Web-API)
 
 ### 其他功能
- - [方块和生物群系的颜色](https://github.com/boy0001/FastAsyncWorldedit/wiki/TextureUtil---block-and-biome-coloring)
+ - [方块和生物群系的颜色](https://github.com/c7w/FastAsyncWorldedit/wiki/TextureUtil---block-and-biome-coloring)
 
 ### 延展特性
- - [增加自定义的任务，模型或变换参数](https://github.com/boy0001/FastAsyncWorldedit/wiki/Registering-Custom-Masks,-Patterns-and-Transforms)
- - [增加自定义笔刷和命令](https://github.com/boy0001/FastAsyncWorldedit/wiki/Registering-custom-brushes-or-commands)
- - [增加自定义剪切板格式](https://github.com/boy0001/FastAsyncWorldedit/wiki/Clipboard-API)
+ - [增加自定义的任务，模型或变换参数](https://github.com/c7w/FastAsyncWorldedit/wiki/Registering-Custom-Masks,-Patterns-and-Transforms)
+ - [增加自定义笔刷和命令](https://github.com/c7w/FastAsyncWorldedit/wiki/Registering-custom-brushes-or-commands)
+ - [增加自定义剪切板格式](https://github.com/c7w/FastAsyncWorldedit/wiki/Clipboard-API)
 
 ## FaweAPI 的类：
 https://github.com/boy0001/FastAsyncWorldedit/blob/master/core/src/main/java/com/boydti/fawe/FaweAPI.java
