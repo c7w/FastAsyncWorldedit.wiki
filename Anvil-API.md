@@ -1,36 +1,36 @@
-The Anvil API is for modifying unloaded MCA files (`<world>/region`)
+Anvil API 是用来修改未读取的 MCA 文件的。（ `<world>/region` ）
 
-Relevant package:
+有关的包：
 https://github.com/boy0001/FastAsyncWorldedit/tree/master/core/src/main/java/com/boydti/fawe/jnbt/anvil
-# Using with a FaweQueue
+# 使用 FaweQueue
 ```Java
 String worldName = "world";
 boolean hasSky = true;
 File root = new File(worldName + File.separator + "region");
 MCAWorld world = new MCAWorld(worldName, root, hasSky);
 MCAQueue queue = world.getQueue();
-// Do stuff here with the FaweQueue
+// 在这里使用FaweQueue来做些什么
 ```
-# Generating MCA files
-See [HeightMapMCAGenerator](https://github.com/boy0001/FastAsyncWorldedit/blob/master/core/src/main/java/com/boydti/fawe/jnbt/anvil/HeightMapMCAGenerator.java)    
+# 创建 MCA 文件
+请查看 [HeightMapMCAGenerator](https://github.com/boy0001/FastAsyncWorldedit/blob/master/core/src/main/java/com/boydti/fawe/jnbt/anvil/HeightMapMCAGenerator.java)    
 ```Java
 File dir = new File("TestWorld/region");
-// Create a new generator from a heightmap
-// Note: If you don't want to use an image, use the other constructor
+// 从高度图创建新生成器
+// 注意：如果你不想使用图片的话，请使用另一个构造函数
 BufferedImage heightMap = ImageIO.read(new URL("https://i.imgur.com/plFXYiI.png"));
-// Our new generator
+// 我们的新生成器
 HeightMapMCAGenerator gen = new HeightMapMCAGenerator(heightMap, dir);
-// Add some cliffs
+// 加入一些峭壁
 BufferedImage cliffHeightMap = ImageIO.read(new URL("https://i.imgur.com/wx5oiA7.png"));
 boolean onlyWhite = false; // Only use the white parts of the heightmap
 gen.setColumn(cliffHeightMap, new BaseBlock(BlockID.STONE), onlyWhite);
-// Add some tallgrass
+// 加入一些高草
 gen.setOverlay(new BlockMask(gen, new BaseBlock(BlockID.GRASS)), new BaseBlock(BlockID.LONG_GRASS));
-// Add some caves
+// 加入一些洞穴
 gen.addCaves();
-// Add some ores
+// 加入一些矿石
 gen.addDefaultOres(new BlockMask(gen, new BaseBlock(BlockID.STONE)));
-// Add some trees
+// 加入一些树
 World world = WorldEdit.getInstance().getServer().getWorlds().get(0);
 WorldData worldData = world.getWorldData();
 File treeFolder = new File("trees");
@@ -38,14 +38,14 @@ ClipboardHolder[] trees = ClipboardFormat.SCHEMATIC.loadAllFromDirectory(treeFol
 Mask flat = new AngleMask(gen, 0, 0); // Only flat terrain
 boolean randomRotate = true;
 gen.addSchems(flat, worldData, trees, 50, randomRotate);
-// You can also get/set specific blocks
-// Note: Individual block changes are slower than the methods above
+// 你也能获得/设置指定的方块
+// 注意：使用独特的方块的话，速度会比上面提供的方法更慢
 gen.setBlock(0, 255, 0, new BaseBlock(BlockID.SPONGE)); // Set a specific block
 System.out.println(gen.getLazyBlock(0, 255, 0)); // Get a specific block
-// Done, let's generate the world!
+// 好了，让我们创建世界吧！
 gen.generate();
 ```
-# Using with an EditSession
+# 使用 EditSession
 ```Java
 String worldName = "world";
 boolean hasSky = true;
@@ -58,10 +58,10 @@ EditSession editSession = new EditSessionBuilder(world)
     .changeSetNull()
     .limitUnlimited()
     .build();
-// Do stuff here with the editSession (non generated sections of the world cannot be modified)
+// 在这里使用 editSession 来做些什么（世界中没有被创建的区域不能被修改）
 ```
 
-# Replacing blocks
+# 替换方块
 ```Java
 String worldName = "world";
 File root = new File(worldName + File.separator + "region");
@@ -74,11 +74,11 @@ MCAFilterCounter counter = queue.filterWorld(new MCAFilterCounter() {
         }
     }
 });
-// See: FaweBlockMatcher.fromBlocks(...) which returns true if a block matches
-// See: FaweBlockMatcher.setBlocks(...) which will modify a provided block
+// 看： FaweBlockMatcher.fromBlocks(...) 会在方块与指定类型匹配时返回 true
+// 看： FaweBlockMatcher.setBlocks(...) 能够修改指定方块的类型
 ```
 
-# Deleting chunks outside a radius
+# 删除指定半径外的区块
 ```Java
 MCAQueue queue = new MCAQueue(worldName, root, true);
 
@@ -92,12 +92,12 @@ queue.filterWorld(new MCAFilter() {
         int distanceZ = Math.abs((mca.getZ() << 9) + 256) - 256;
         int distanceSquared = distanceX * distanceX + distanceZ * distanceZ;
         if (distanceSquared > radiusSquared) {
-            // Delete this file since it's outside the radius
+            // 因为这个区块超出半径，删除这个文件
             mca.close();
             mca.getFile().delete();
             return null;
         } else if (distanceSquared + 512 < radiusSquared) {
-            // Don't filter this MCAFile since it's well within the radius
+            // 因为这个 MCA 文件在指定半径内，不修改这个文件
             return null;
         } else {
             return mca;
@@ -110,10 +110,10 @@ queue.filterWorld(new MCAFilter() {
         int distanceZ = Math.abs((cz << 9) + 8) - 8;
         int distanceSquared = distanceX * distanceX + distanceZ * distanceZ;
         if (distanceSquared > radiusSquared) {
-            // Chunk is outside the radius
+            // 区块在半径外
             return true;
         } else {
-            // We don't care about chunks inside the radius
+            // 我们不关心在半径内的区块
             return false;
         }
     }
@@ -121,7 +121,7 @@ queue.filterWorld(new MCAFilter() {
     @Override
     public MCAChunk applyChunk(MCAChunk chunk) {
         chunk.setDeleted(true);
-        // We don't want to filter blocks
+        // 我们不想修改方块
         return null;
     }
 });
