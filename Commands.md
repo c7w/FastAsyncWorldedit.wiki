@@ -375,52 +375,52 @@
 ---
 
 ### **Generation 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Generation命令.java)`|`[`回到顶部`](#总览)`]`
-> (Create structures and features: [更多信息](https://goo.gl/KuLFRW))    
+> (创建结构或特性： [更多信息](https://goo.gl/KuLFRW))    
 
 ---
 
 #### `//image <imgur> [randomize=true] [complexity=100]`
 **权限**： `worldedit.generation.image`    
-**描述**： Generate an image    
+**描述**： 创建一张图片  
 #### `//generate <block> <expression> [-h] [-r] [-o] [-c]`
 **权限**： `worldedit.generation.shape`    
-**描述**： Generates a shape according to a formula that is expected to<br />return positive numbers (true) if the point is inside the shape<br />Optionally set type/data to the desired block.<br />Flags:<br />  -h to generate a hollow shape<br />  -r to use raw minecraft coordinates<br />  -o is like -r, except offset from placement.<br />  -c is like -r, except offset selection center.<br />If neither -r nor -o is given, the selection is mapped to -1..1<br />See also tinyurl.com/wesyntax.    
+**描述**： 根据表达式创建结构，表达式返回的值<br />应该是正数（返回true，如果选择点在结构内的话）<br />可选地，你可以设置目标方块的类型或数据。<br />可选参数：<br />  -h 创建凹下去的结构<br />  -r 使用原版Minecraft坐标<br />  -o 与 -r 相似，但使用相对坐标。<br />  -c 与 -r 相似，但相对坐标的中心不同。<br />如果你既没有没有输入 -r ，也没有输入 -o 的话，选区会自动映射为 -1..1<br />详见 tinyurl.com/wesyntax。    
 #### `//cyl <block> <radius>[,<radius>] [height] [-h]`
 **权限**： `worldedit.generation.cylinder`    
-**描述**： Generates a cylinder.<br />By specifying 2 radii, separated by a comma,<br />you can generate elliptical cylinders.<br />The 1st radius is north/south, the 2nd radius is east/west.    
+**描述**： 生成圆柱体。<br />通过指定用逗号分隔的两个半径，<br />你能够创建椭圆体。<br />第一个参数指定南北距离，第二个参数指定东西距离。    
 #### `//sphere <block> <radius>[,<radius>,<radius>] [raised?] [-h]`
 **权限**： `worldedit.generation.sphere`    
-**描述**： Generates a filled sphere.<br />By specifying 3 radii, separated by commas,<br />you can generate an ellipsoid. The order of the ellipsoid radii<br />is north/south, up/down, east/west.    
+**描述**： 生成内部填充的球。<br />通过指定用逗号分隔的三个半径，<br />你能够创建椭球体。椭球体半径的距离的指定顺序为：<br />南北，上下，东西。    
 #### `//ore <mask> <pattern> <size> <freq> <rarity> <minY> <maxY>`
 **权限**： `worldedit.generation.ore`    
-**描述**： Generates ores    
+**描述**： 生成矿物    
 #### `//caves [size=8] [freq=40] [rarity=7] [minY=8] [maxY=127] [sysFreq=1] [sysRarity=25] [pocketRarity=0] [pocketMin=0] [pocketMax=3]`
 **权限**： `worldedit.generation.caves`    
-**描述**： Generates a cave network    
+**描述**： 生成网状的洞穴结构    
 #### `//hcyl <pattern> <radius>[,<radius>] [height]`
 **权限**： `worldedit.generation.cylinder`    
-**描述**： Generates a hollow cylinder.<br />By specifying 2 radii, separated by a comma,<br />you can generate elliptical cylinders.<br />The 1st radius is north/south, the 2nd radius is east/west.    
+**描述**： 生成中空的圆柱体。<br />通过指定用逗号分隔的两个半径，<br />你能够创建椭圆体。<br />第一个参数指定南北距离，第二个参数指定东西距离。     
 #### `//ores `
 **权限**： `worldedit.generation.ore`    
-**描述**： Generates ores    
+**描述**： 生成矿物    
 #### `//hsphere <block> <radius>[,<radius>,<radius>] [raised?]`
 **权限**： `worldedit.generation.sphere`    
-**描述**： Generates a hollow sphere.<br />By specifying 3 radii, separated by commas,<br />you can generate an ellipsoid. The order of the ellipsoid radii<br />is north/south, up/down, east/west.    
+**描述**： 生成中空的球体。<br />通过指定用逗号分隔的三个半径，<br />你能够创建椭球体。椭球体半径的距离的指定顺序为：<br />南北，上下，东西。   
 #### `/forestgen [size] [type] [density]`
 **权限**： `worldedit.generation.forest`    
-**描述**： Generate a forest    
+**描述**： 生成森林    
 #### `//hpyramid <block> <size>`
 **权限**： `worldedit.generation.pyramid`    
-**描述**： Generate a hollow pyramid    
+**描述**： 生成中空的金字塔    
 #### `/pumpkins [size]`
 **权限**： `worldedit.generation.pumpkins`    
-**描述**： Generate pumpkin patches    
+**描述**： 生成南瓜群   
 #### `//pyramid <block> <size> [-h]`
 **权限**： `worldedit.generation.pyramid`    
-**描述**： Generate a filled pyramid    
+**描述**： 生成填充过的金字塔    
 #### `//generatebiome <biome> <expression> [-h] [-r] [-o] [-c]`
 **权限**： `worldedit.generation.shape`, `worldedit.biome.set`    
-**描述**： Generates a shape according to a formula that is expected to<br />return positive numbers (true) if the point is inside the shape<br />Sets the biome of blocks in that shape.<br />Flags:<br />  -h to generate a hollow shape<br />  -r to use raw minecraft coordinates<br />  -o is like -r, except offset from placement.<br />  -c is like -r, except offset selection center.<br />If neither -r nor -o is given, the selection is mapped to -1..1<br />See also tinyurl.com/wesyntax.    
+**描述**： 根据表达式创建结构，表达式返回的值<br />应该是正数（返回true，如果选择点在结构内的话）<br />可选地，你可以设置目标方块的类型或数据。<br />可选参数：<br />  -h 创建凹下去的结构<br />  -r 使用原版Minecraft坐标<br />  -o 与 -r 相似，但使用相对坐标。<br />  -c 与 -r 相似，但相对坐标的中心不同。<br />如果你既没有没有输入 -r ，也没有输入 -o 的话，选区会自动映射为 -1..1<br />详见 tinyurl.com/wesyntax。    
 
 ---
 
