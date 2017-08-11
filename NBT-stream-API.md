@@ -29,22 +29,22 @@ streamer.addReader("Schematic.Entities.#", new NBTStreamer.NBTStreamReader<Integ
     }
 });
 
-// Get some info about the Blocks section (which contains the ids) (there's also AddBlocks, and Data)
+// 关于方块小节获得信息（也包括ID）（也可以使用 AddBlocks 和 Data）
 streamer.addReader("Schematic.Blocks.?", new NBTStreamer.NBTStreamReader<Integer, Integer>() {
     @Override
     public void run(Integer length, Integer type) {
         Class<? extends Tag> clazz = NBTConstants.getClassFromType(type);
-        // Here we can do something knowing the length of the section and its type
+        // 这里我们可以做一些能够知道小节的长度和它的类型的事情
     }
 });
 
-// Now that we have the readers we want, we can read through the file
+// 现在我们就写好了我们想要的加载方式了，我们就可以读取文件了
 streamer.readFully();
-// Or if you want FAWE to stop reading as soon as it finds what you want:
+// 同时如果你想要 FAWE 在你找到你想找的东西之后停止读取的话，你也可以：
 // streamer.readQuick();
 
 System.out.println("Dimensions are: " + dimensions);
 ```
-Classes using this API:
- - [The SchematicWriter directly writes compressed schematic data](https://github.com/boy0001/FastAsyncWorldedit/blob/master/core/src/main/java/com/sk89q/worldedit/extent/clipboard/io/SchematicWriter.java)
- - [The SchematicStreamer reads a schematic directly into a clipboard](https://github.com/boy0001/FastAsyncWorldedit/blob/master/core/src/main/java/com/boydti/fawe/jnbt/SchematicStreamer.java)
+使用本 API 的类：
+ - [SchematicWriter 直接可写入压缩后的 schematic 文件的数据中](https://github.com/boy0001/FastAsyncWorldedit/blob/master/core/src/main/java/com/sk89q/worldedit/extent/clipboard/io/SchematicWriter.java)
+ - [The SchematicStreamer 会将一个 schematic 文件直接读取到剪切板上](https://github.com/boy0001/FastAsyncWorldedit/blob/master/core/src/main/java/com/boydti/fawe/jnbt/SchematicStreamer.java)
