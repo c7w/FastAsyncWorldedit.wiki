@@ -1,53 +1,57 @@
 ## 总览
-This page is generated from the source. Click one of the edit buttons below to modify a command class. You will need to find the parts which correspond to the documentation. Command documentation will be consistent with what is available ingame
+本页面是由资源文件生成的。点击下列指令旁边的编辑（edit）按钮来直接修改命令的类。
 
-To view this information ingame use `//help [category|command]`
-## Command Syntax     
- - `<arg>` - A required parameter     
- - `[arg]` - An optional parameter     
- - `<arg1|arg2>` - Multiple parameters options     
- - `<arg=value>` - Default or suggested value     
- - `-a` - A command flag e.g. `//<command> -a [flag-value]`
-## See also
+你需要找到跟帮助文档对应的命令的相关部分。
+
+命令的帮助文档与游戏中可使用的命令是一致的。
+
+要想在游戏中查看这些信息的话请使用 `//help [类型|命令]`
+## 命令的用法   
+ - `<arg>` - 一个必需参数     
+ - `[arg]` - 一个可选参数     
+ - `<arg1|arg2>` - 提供的多选一选项     
+ - `<arg=value>` - 默认或建议你使用的值     
+ - `-a` - 一条命令的标记，如 `//<command> -a [命令的标记的值]`
+## 也见
  - [Masks](https://github.com/c7w/FastAsyncWorldedit/wiki/WorldEdit---FAWE-mask-list)
  - [Patterns](https://github.com/c7w/FastAsyncWorldedit/wiki/WorldEdit-and-FAWE-patterns)
  - [Transforms](https://github.com/c7w/FastAsyncWorldedit/wiki/Transforms)
 
-## Content
-Click on a category to go to the list of commands, or `More Info` for detailed descriptions 
+## 目录
+点击类型的名字去查看该类型下命令的列表，或者点击 `更多信息` 获取更多详细信息
  - [`World Edit Commands`](#world-edit-commands-edittop)  (Updating, informational, debug and help commands)
- - [`Utility Commands`](#utility-commands-edittop)  (Various utility commands: [More Info](http://wiki.sk89q.com/wiki/WorldEdit/Utilities))
- - [`Region Commands`](#region-commands-edittop)  (Commands that operate on regions: [More Info](http://wiki.sk89q.com/wiki/WorldEdit/Region_operations))
- - [`Selection Commands`](#selection-commands-edittop)  (Change your selection points, mode or view info about your selection: [More Info](http://wiki.sk89q.com/wiki/WorldEdit/Selection))
- - [`History Commands`](#history-commands-edittop)  (Commands to undo, redo, and clear history: [More Info](http://wiki.sk89q.com/wiki/WorldEdit/Features#History))
+ - [`Utility Commands`](#utility-commands-edittop)  (Various utility commands: [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Utilities))
+ - [`Region Commands`](#region-commands-edittop)  (Commands that operate on regions: [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Region_operations))
+ - [`Selection Commands`](#selection-commands-edittop)  (Change your selection points, mode or view info about your selection: [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Selection))
+ - [`History Commands`](#history-commands-edittop)  (Commands to undo, redo, and clear history: [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Features#History))
  - [`Schematic Commands`](#schematic-commands-edittop)  (Commands that work with schematic files)
- - [`Clipboard Commands`](#clipboard-commands-edittop)  (Related commands to copy and pasting blocks: [More Info](https://goo.gl/z2ScQR))
- - [`Generation Commands`](#generation-commands-edittop)  (Create structures and features: [More Info](https://goo.gl/KuLFRW))
+ - [`Clipboard Commands`](#clipboard-commands-edittop)  (Related commands to copy and pasting blocks: [更多信息](https://goo.gl/z2ScQR))
+ - [`Generation Commands`](#generation-commands-edittop)  (Create structures and features: [更多信息](https://goo.gl/KuLFRW))
  - [`Biome Commands`](#biome-commands-edittop)  (Change, list and inspect biomes)
- - [`Anvil Commands`](#anvil-commands-edittop)  (Manipulate billions of blocks: [More Info](https://github.com/c7w/FastAsyncWorldedit/wiki/Anvil-API))
- - [`Super Pickaxe Commands`](#super-pickaxe-commands-edittop)  (Super-pickaxe commands: [More Info](https://goo.gl/aBtGHo))
- - [`Navigation Commands`](#navigation-commands-edittop)  (Commands for moving the player around: [More Info](https://goo.gl/uQTUiT))
+ - [`Anvil Commands`](#anvil-commands-edittop)  (Manipulate billions of blocks: [更多信息](https://github.com/c7w/FastAsyncWorldedit/wiki/Anvil-API))
+ - [`Super Pickaxe Commands`](#super-pickaxe-commands-edittop)  (Super-pickaxe commands: [更多信息](https://goo.gl/aBtGHo))
+ - [`Navigation Commands`](#navigation-commands-edittop)  (Commands for moving the player around: [更多信息](https://goo.gl/uQTUiT))
  - [`Snapshot Commands`](#snapshot-commands-edittop)  (List, load and view information related to snapshots)
- - [`Snapshot Util Commands`](#snapshot-util-commands-edittop)  ([More Info](http://wiki.sk89q.com/wiki/WorldEdit/Snapshots))
- - [`Scripting Commands`](#scripting-commands-edittop)  (Run craftscripts: [More Info](https://goo.gl/dHDxLG))
- - [`Chunk Commands`](#chunk-commands-edittop)  ([legacy] Inspect chunks: [More Info](http://wiki.sk89q.com/wiki/WorldEdit/Chunk_tools))
+ - [`Snapshot Util Commands`](#snapshot-util-commands-edittop)  ([更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Snapshots))
+ - [`Scripting Commands`](#scripting-commands-edittop)  (Run craftscripts: [更多信息](https://goo.gl/dHDxLG))
+ - [`Chunk Commands`](#chunk-commands-edittop)  ([legacy] Inspect chunks: [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Chunk_tools))
  - [`Options Commands`](#options-commands-edittop)  (Player toggles, settings and item info)
  - [`Brush Options Commands`](#brush-options-commands-edittop)  (Tool commands)
- - [`Tool Commands`](#tool-commands-edittop)  (Bind functions to held items: [More Info](https://goo.gl/xPnPxj))
- - [`Brush Commands`](#brush-commands-edittop)  (Commands to build and draw from far away. [More Info](https://git.io/vSPYf))
- - [`/Masks`](#/masks-edittop)  (Help for the various masks. [More Info](https://git.io/v9r4K))
- - [`/Patterns`](#/patterns-edittop)  (Help for the various patterns. [More Info](https://git.io/vSPmA))
- - [`/Transforms`](#/transforms-edittop)  (Help for the various transforms. [More Info](https://git.io/v9KHO))
+ - [`Tool Commands`](#tool-commands-edittop)  (Bind functions to held items: [更多信息](https://goo.gl/xPnPxj))
+ - [`Brush Commands`](#brush-commands-edittop)  (Commands to build and draw from far away. [更多信息](https://git.io/vSPYf))
+ - [`/Masks`](#/masks-edittop)  (Help for the various masks. [更多信息](https://git.io/v9r4K))
+ - [`/Patterns`](#/patterns-edittop)  (Help for the various patterns. [更多信息](https://git.io/vSPmA))
+ - [`/Transforms`](#/transforms-edittop)  (Help for the various transforms. [更多信息](https://git.io/v9KHO))
 
 #### Uncategorized
 | Aliases | Permission | flags | Usage |
 | --- | --- | --- | --- |
 | //cancel | fawe.cancel | | Cancels your current operations |
 | /plot replaceall | plots.replaceall | | Replace all blocks in the plot world |
-| /plot createfromimage | plots.createfromimage | | Starts world creation from a heightmap image: [More Info](https://github.com/c7w/FastAsyncWorldedit/wiki/CreateFromImage) |
+| /plot createfromimage | plots.createfromimage | | Starts world creation from a heightmap image: [更多信息](https://github.com/c7w/FastAsyncWorldedit/wiki/CreateFromImage) |
 
 ---
-### **World Edit Commands** `[`[`edit`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/WorldEditCommands.java)`|`[`top`](#overview)`]`
+### **World Edit Commands** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/WorldEditCommands.java)`|`[`top`](#overview)`]`
 > (Updating, informational, debug and help commands)    
 
 ---
@@ -76,8 +80,8 @@ Click on a category to go to the list of commands, or `More Info` for detailed d
 
 ---
 
-### **Utility Commands** `[`[`edit`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/UtilityCommands.java)`|`[`top`](#overview)`]`
-> (Various utility commands: [More Info](http://wiki.sk89q.com/wiki/WorldEdit/Utilities))    
+### **Utility Commands** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/UtilityCommands.java)`|`[`top`](#overview)`]`
+> (Various utility commands: [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Utilities))    
 
 ---
 
@@ -136,8 +140,8 @@ Click on a category to go to the list of commands, or `More Info` for detailed d
 
 ---
 
-### **Region Commands** `[`[`edit`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/RegionCommands.java)`|`[`top`](#overview)`]`
-> (Commands that operate on regions: [More Info](http://wiki.sk89q.com/wiki/WorldEdit/Region_operations))    
+### **Region Commands** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/RegionCommands.java)`|`[`top`](#overview)`]`
+> (Commands that operate on regions: [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Region_operations))    
 
 ---
 
@@ -225,8 +229,8 @@ Click on a category to go to the list of commands, or `More Info` for detailed d
 
 ---
 
-### **Selection Commands** `[`[`edit`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/SelectionCommands.java)`|`[`top`](#overview)`]`
-> (Change your selection points, mode or view info about your selection: [More Info](http://wiki.sk89q.com/wiki/WorldEdit/Selection))    
+### **Selection Commands** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/SelectionCommands.java)`|`[`top`](#overview)`]`
+> (Change your selection points, mode or view info about your selection: [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Selection))    
 
 ---
 
@@ -280,8 +284,8 @@ Click on a category to go to the list of commands, or `More Info` for detailed d
 
 ---
 
-### **History Commands** `[`[`edit`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/HistoryCommands.java)`|`[`top`](#overview)`]`
-> (Commands to undo, redo, and clear history: [More Info](http://wiki.sk89q.com/wiki/WorldEdit/Features#History))    
+### **History Commands** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/HistoryCommands.java)`|`[`top`](#overview)`]`
+> (Commands to undo, redo, and clear history: [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Features#History))    
 
 ---
 
@@ -300,7 +304,7 @@ Click on a category to go to the list of commands, or `More Info` for detailed d
 
 ---
 
-### **Schematic Commands** `[`[`edit`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/SchematicCommands.java)`|`[`top`](#overview)`]`
+### **Schematic Commands** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/SchematicCommands.java)`|`[`top`](#overview)`]`
 > (Commands that work with schematic files)    
 
 ---
@@ -329,8 +333,8 @@ Click on a category to go to the list of commands, or `More Info` for detailed d
 
 ---
 
-### **Clipboard Commands** `[`[`edit`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/ClipboardCommands.java)`|`[`top`](#overview)`]`
-> (Related commands to copy and pasting blocks: [More Info](https://goo.gl/z2ScQR))    
+### **Clipboard Commands** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/ClipboardCommands.java)`|`[`top`](#overview)`]`
+> (Related commands to copy and pasting blocks: [更多信息](https://goo.gl/z2ScQR))    
 
 ---
 
@@ -370,8 +374,8 @@ Click on a category to go to the list of commands, or `More Info` for detailed d
 
 ---
 
-### **Generation Commands** `[`[`edit`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/GenerationCommands.java)`|`[`top`](#overview)`]`
-> (Create structures and features: [More Info](https://goo.gl/KuLFRW))    
+### **Generation Commands** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/GenerationCommands.java)`|`[`top`](#overview)`]`
+> (Create structures and features: [更多信息](https://goo.gl/KuLFRW))    
 
 ---
 
@@ -420,7 +424,7 @@ Click on a category to go to the list of commands, or `More Info` for detailed d
 
 ---
 
-### **Biome Commands** `[`[`edit`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/BiomeCommands.java)`|`[`top`](#overview)`]`
+### **Biome Commands** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/BiomeCommands.java)`|`[`top`](#overview)`]`
 > (Change, list and inspect biomes)    
 
 ---
@@ -437,8 +441,8 @@ Click on a category to go to the list of commands, or `More Info` for detailed d
 
 ---
 
-### **Anvil Commands** `[`[`edit`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/boydti/fawe/command/AnvilCommands.java)`|`[`top`](#overview)`]`
-> (Manipulate billions of blocks: [More Info](https://github.com/c7w/FastAsyncWorldedit/wiki/Anvil-API))    
+### **Anvil Commands** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/boydti/fawe/command/AnvilCommands.java)`|`[`top`](#overview)`]`
+> (Manipulate billions of blocks: [更多信息](https://github.com/c7w/FastAsyncWorldedit/wiki/Anvil-API))    
 
 ---
 
@@ -490,8 +494,8 @@ Click on a category to go to the list of commands, or `More Info` for detailed d
 
 ---
 
-### **Super Pickaxe Commands** `[`[`edit`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/SuperPickaxeCommands.java)`|`[`top`](#overview)`]`
-> (Super-pickaxe commands: [More Info](https://goo.gl/aBtGHo))    
+### **Super Pickaxe Commands** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/SuperPickaxeCommands.java)`|`[`top`](#overview)`]`
+> (Super-pickaxe commands: [更多信息](https://goo.gl/aBtGHo))    
 
 ---
 
@@ -507,8 +511,8 @@ Click on a category to go to the list of commands, or `More Info` for detailed d
 
 ---
 
-### **Navigation Commands** `[`[`edit`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/NavigationCommands.java)`|`[`top`](#overview)`]`
-> (Commands for moving the player around: [More Info](https://goo.gl/uQTUiT))    
+### **Navigation Commands** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/NavigationCommands.java)`|`[`top`](#overview)`]`
+> (Commands for moving the player around: [更多信息](https://goo.gl/uQTUiT))    
 
 ---
 
@@ -536,7 +540,7 @@ Click on a category to go to the list of commands, or `More Info` for detailed d
 
 ---
 
-### **Snapshot Commands** `[`[`edit`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/SnapshotCommands.java)`|`[`top`](#overview)`]`
+### **Snapshot Commands** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/SnapshotCommands.java)`|`[`top`](#overview)`]`
 > (List, load and view information related to snapshots)    
 
 ---
@@ -559,8 +563,8 @@ Click on a category to go to the list of commands, or `More Info` for detailed d
 
 ---
 
-### **Snapshot Util Commands** `[`[`edit`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/SnapshotUtilCommands.java)`|`[`top`](#overview)`]`
-> ([More Info](http://wiki.sk89q.com/wiki/WorldEdit/Snapshots))    
+### **Snapshot Util Commands** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/SnapshotUtilCommands.java)`|`[`top`](#overview)`]`
+> ([更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Snapshots))    
 
 ---
 
@@ -570,8 +574,8 @@ Click on a category to go to the list of commands, or `More Info` for detailed d
 
 ---
 
-### **Scripting Commands** `[`[`edit`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/ScriptingCommands.java)`|`[`top`](#overview)`]`
-> (Run craftscripts: [More Info](https://goo.gl/dHDxLG))    
+### **Scripting Commands** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/ScriptingCommands.java)`|`[`top`](#overview)`]`
+> (Run craftscripts: [更多信息](https://goo.gl/dHDxLG))    
 
 ---
 
@@ -584,8 +588,8 @@ Click on a category to go to the list of commands, or `More Info` for detailed d
 
 ---
 
-### **Chunk Commands** `[`[`edit`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/ChunkCommands.java)`|`[`top`](#overview)`]`
-> ([legacy] Inspect chunks: [More Info](http://wiki.sk89q.com/wiki/WorldEdit/Chunk_tools))    
+### **Chunk Commands** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/ChunkCommands.java)`|`[`top`](#overview)`]`
+> ([legacy] Inspect chunks: [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Chunk_tools))    
 
 ---
 
@@ -601,7 +605,7 @@ Click on a category to go to the list of commands, or `More Info` for detailed d
 
 ---
 
-### **Options Commands** `[`[`edit`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/OptionsCommands.java)`|`[`top`](#overview)`]`
+### **Options Commands** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/OptionsCommands.java)`|`[`top`](#overview)`]`
 > (Player toggles, settings and item info)    
 
 ---
@@ -627,7 +631,7 @@ Click on a category to go to the list of commands, or `More Info` for detailed d
 
 ---
 
-### **Brush Options Commands** `[`[`edit`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/BrushOptionsCommands.java)`|`[`top`](#overview)`]`
+### **Brush Options Commands** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/BrushOptionsCommands.java)`|`[`top`](#overview)`]`
 > (Tool commands)    
 
 ---
@@ -653,7 +657,7 @@ Click on a category to go to the list of commands, or `More Info` for detailed d
 **权限**： `worldedit.brush.options.material`    
 **描述**： Set the brush material    
 #### `/patterns [page=1|search|pattern]`
-**描述**： Patterns determine what blocks are placed<br /> - Use [brackets] for arguments<br /> - Use , to OR multiple<br />e.g. #surfacespread[10][#existing],andesite<br />More Info: https://git.io/vSPmA    
+**描述**： Patterns determine what blocks are placed<br /> - Use [brackets] for arguments<br /> - Use , to OR multiple<br />e.g. #surfacespread[10][#existing],andesite<br />更多信息: https://git.io/vSPmA    
 #### `/savebrush [name]`
 **权限**： `worldedit.brush.save`    
 **描述**： Save your current brush<br />use the -g flag to save globally    
@@ -661,7 +665,7 @@ Click on a category to go to the list of commands, or `More Info` for detailed d
 **权限**： `worldedit.brush.load`    
 **描述**： load a brush    
 #### `/transforms [page=1|search|transform]`
-**描述**： Transforms modify how a block is placed<br /> - Use [brackets] for arguments<br /> - Use , to OR multiple<br /> - Use & to AND multiple<br />More Info: https://git.io/v9KHO    
+**描述**： Transforms modify how a block is placed<br /> - Use [brackets] for arguments<br /> - Use , to OR multiple<br /> - Use & to AND multiple<br />更多信息: https://git.io/v9KHO    
 #### `/primary [brush arguments]`
 **描述**： Set the right click brush    
 #### `// [on|off]`
@@ -681,12 +685,12 @@ Click on a category to go to the list of commands, or `More Info` for detailed d
 **权限**： `worldedit.brush.options.mask`    
 **描述**： Set the brush source mask    
 #### `/masks [page=1|search|mask]`
-**描述**： Masks determine if a block can be placed<br /> - Use [brackets] for arguments<br /> - Use , to OR multiple<br /> - Use & to AND multiple<br />e.g. >[stone,dirt],#light[0][5],$jungle<br />More Info: https://git.io/v9r4K    
+**描述**： Masks determine if a block can be placed<br /> - Use [brackets] for arguments<br /> - Use , to OR multiple<br /> - Use & to AND multiple<br />e.g. >[stone,dirt],#light[0][5],$jungle<br />更多信息: https://git.io/v9r4K    
 
 ---
 
-### **Tool Commands** `[`[`edit`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/ToolCommands.java)`|`[`top`](#overview)`]`
-> (Bind functions to held items: [More Info](https://goo.gl/xPnPxj))    
+### **Tool Commands** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/ToolCommands.java)`|`[`top`](#overview)`]`
+> (Bind functions to held items: [更多信息](https://goo.gl/xPnPxj))    
 
 ---
 
@@ -720,8 +724,8 @@ Click on a category to go to the list of commands, or `More Info` for detailed d
 
 ---
 
-### **Brush Commands** `[`[`edit`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/BrushCommands.java)`|`[`top`](#overview)`]`
-> (Commands to build and draw from far away. [More Info](https://git.io/vSPYf))    
+### **Brush Commands** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/BrushCommands.java)`|`[`top`](#overview)`]`
+> (Commands to build and draw from far away. [更多信息](https://git.io/vSPYf))    
 
 ---
 
@@ -812,14 +816,14 @@ Click on a category to go to the list of commands, or `More Info` for detailed d
 
 ---
 
-### **/Masks** `[`[`edit`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/MaskCommands.java)`|`[`top`](#overview)`]`
-> (Help for the various masks. [More Info](https://git.io/v9r4K))    
+### **/Masks** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/MaskCommands.java)`|`[`top`](#overview)`]`
+> (Help for the various masks. [更多信息](https://git.io/v9r4K))    
 Masks determine if a block can be placed
  - Use [brackets] for arguments
  - Use , to OR multiple
  - Use & to AND multiple
 e.g. >[stone,dirt],#light[0][5],$jungle
-More Info: https://git.io/v9r4K    
+更多信息: https://git.io/v9r4K    
 
 ---
 
@@ -888,13 +892,13 @@ More Info: https://git.io/v9r4K
 
 ---
 
-### **/Patterns** `[`[`edit`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/PatternCommands.java)`|`[`top`](#overview)`]`
-> (Help for the various patterns. [More Info](https://git.io/vSPmA))    
+### **/Patterns** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/PatternCommands.java)`|`[`top`](#overview)`]`
+> (Help for the various patterns. [更多信息](https://git.io/vSPmA))    
 Patterns determine what blocks are placed
  - Use [brackets] for arguments
  - Use , to OR multiple
 e.g. #surfacespread[10][#existing],andesite
-More Info: https://git.io/vSPmA    
+更多信息: https://git.io/vSPmA    
 
 ---
 
@@ -961,13 +965,13 @@ More Info: https://git.io/vSPmA
 
 ---
 
-### **/Transforms** `[`[`edit`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/TransformCommands.java)`|`[`top`](#overview)`]`
-> (Help for the various transforms. [More Info](https://git.io/v9KHO))    
+### **/Transforms** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/TransformCommands.java)`|`[`top`](#overview)`]`
+> (Help for the various transforms. [更多信息](https://git.io/v9KHO))    
 Transforms modify how a block is placed
  - Use [brackets] for arguments
  - Use , to OR multiple
  - Use & to AND multiple
-More Info: https://git.io/v9KHO    
+更多信息: https://git.io/v9KHO    
 
 ---
 
