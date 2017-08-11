@@ -43,16 +43,16 @@
  - [`/Patterns`](#/patterns-编辑回到顶部)  （对一些模板很有帮助。 [更多信息](https://git.io/vSPmA)）
  - [`/Transforms`](#/transforms-编辑回到顶部)  （对一些改造很有帮助。 [更多信息](https://git.io/v9KHO)）
 
-#### Uncategorized
-| Aliases | Permission | flags | Usage |
+#### 未分类的命令
+| 别称 | 权限 | 标记 | 使用方法 |
 | --- | --- | --- | --- |
-| //cancel | fawe.cancel | | Cancels your current operations |
-| /plot replaceall | plots.replaceall | | Replace all blocks in the plot world |
-| /plot createfromimage | plots.createfromimage | | Starts world creation from a heightmap image: [更多信息](https://github.com/c7w/FastAsyncWorldedit/wiki/CreateFromImage) |
+| //cancel | fawe.cancel | | 取消你当前正在进行的任务 |
+| /plot replaceall | plots.replaceall | | 替换地皮世界中所有的方块 |
+| /plot createfromimage | plots.createfromimage | | 从一张高度图图片开始世界生成： [更多信息](https://github.com/c7w/FastAsyncWorldedit/wiki/CreateFromImage) |
 
 ---
 ### **World Edit 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/WorldEdit命令.java)`|`[`回到顶部`](#总览)`]`
-> (Updating, informational, debug and help commands)    
+> （更新，信息，调试与帮助命令）    
 
 ---
 
