@@ -19,13 +19,13 @@
 
 ## 目录
 点击类型的名字去查看该类型下命令的列表，或者点击 `更多信息` 获取更多详细信息
- - [`World Edit Commands`](#world-edit-commands-edittop)  (Updating, informational, debug and help commands)
- - [`Utility Commands`](#utility-commands-edittop)  (Various utility commands: [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Utilities))
- - [`Region Commands`](#region-commands-edittop)  (Commands that operate on regions: [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Region_operations))
- - [`Selection Commands`](#selection-commands-edittop)  (Change your selection points, mode or view info about your selection: [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Selection))
- - [`History Commands`](#history-commands-edittop)  (Commands to undo, redo, and clear history: [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Features#History))
- - [`Schematic Commands`](#schematic-commands-edittop)  (Commands that work with schematic files)
- - [`Clipboard Commands`](#clipboard-commands-edittop)  (Related commands to copy and pasting blocks: [更多信息](https://goo.gl/z2ScQR))
+ - [`World Edit 命令`](#world-edit-commands-edittop)  （更新，信息，调试以及帮助命令）
+ - [`工具命令`](#utility-commands-edittop)  （一些工具的命令： [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Utilities)）
+ - [`区域命令`](#region-commands-edittop)  （一些对区域起作用的命令： [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Region_operations)）
+ - [`选区命令`](#selection-commands-edittop)  （变更你的选取点，模式或是查看你当前选区的有关信息： [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Selection)）
+ - [`历史命令`](#history-commands-edittop)  （撤销，反撤销，清除历史记录的有关命令： [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Features#History)）
+ - [`Schematic 命令`](#schematic-commands-edittop)  （跟 schematic 文件有关的命令）
+ - [`剪切板命令`](#clipboard-commands-edittop)  （跟复制和粘贴方块有关的命令： [更多信息](https://goo.gl/z2ScQR)）
  - [`Generation Commands`](#generation-commands-edittop)  (Create structures and features: [更多信息](https://goo.gl/KuLFRW))
  - [`Biome Commands`](#biome-commands-edittop)  (Change, list and inspect biomes)
  - [`Anvil Commands`](#anvil-commands-edittop)  (Manipulate billions of blocks: [更多信息](https://github.com/c7w/FastAsyncWorldedit/wiki/Anvil-API))
