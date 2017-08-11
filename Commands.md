@@ -285,92 +285,92 @@
 ---
 
 ### **History 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/History命令.java)`|`[`回到顶部`](#总览)`]`
-> (命令 to undo, redo, and clear history: [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Features#History))    
+> (能够撤销操作，反撤销操作，清除历史的相关命令： [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Features#History))    
 
 ---
 
 #### `//redo [times] [player]`
 **权限**： `worldedit.history.redo`    
-**描述**： Redoes the last action (from history)    
+**描述**： 反撤销上个操作（从历史记录中）   
 #### `//clearhistory `
 **权限**： `worldedit.history.clear`    
-**描述**： Clear your history    
+**描述**： 清除你的历史记录   
 #### `//undo [times] [player]`
 **权限**： `worldedit.history.undo`    
-**描述**： Undoes the last action    
+**描述**： 撤销上个操作    
 #### `//frb <user=Empire92> <radius=5> <time=3d4h>`
 **权限**： `worldedit.history.rollback`    
-**描述**： Undo a specific edit.  - The time uses s, m, h, d, y.<br /> - Import from disk: /frb #import    
+**描述**： 撤销某个给定的操作。  - 时间使用以下单位： s（秒）, m（分钟）, h（小时）, d（天）, y（年）。<br /> - 从硬盘中导入： /frb #import    
 
 ---
 
 ### **Schematic 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Schematic命令.java)`|`[`回到顶部`](#总览)`]`
-> (命令 that work with schematic files)    
+> (跟 schematic 文件有关的命令)    
 
 ---
 
 #### `/schematic load [<format>] <filename>`
 **权限**： `worldedit.clipboard.load`, `worldedit.schematic.load`, `worldedit.schematic.upload`, `worldedit.schematic.load.other`    
-**描述**： Load a schematic into your clipboard    
+**描述**： 将某个schematic文件导入到你的剪切板中    
 #### `/schematic delete <filename>`
 **权限**： `worldedit.schematic.delete`    
-**描述**： Delete a schematic from the schematic list    
+**描述**： 将某个schematic文件从文件列表中移除   
 #### `/schematic list [mine|<filter>] [page=1] [-d] [-n] [-p]`
 **权限**： `worldedit.schematic.list`    
-**描述**： List all schematics in the schematics directory<br /> -p <page> prints the requested page<br /> -f <format> restricts by format    
+**描述**： 列出所有schematic路径下的可用文件<br /> -p <页码数> 能够列出指定页面的文件<br /> -f <format> 启用格式限制   
 #### `/schematic save [<format>] <filename>`
 **权限**： `worldedit.clipboard.save`, `worldedit.schematic.save`, `worldedit.schematic.save.other`    
-**描述**： Save a schematic into your clipboard    
+**描述**： 使用你的剪切板的内容储存到schematic文件中  
 #### `/schematic remap `
 **权限**： `worldedit.schematic.remap`    
-**描述**： Remap a clipboard between MCPE/PC values    
+**描述**： 将剪切板在MCPE/PC的值之间交换 
 #### `/schematic formats `
 **权限**： `worldedit.schematic.formats`    
-**描述**： List available formats    
+**描述**： 列出所有可用的格式  
 #### `/schematic loadall [<format>] <filename|url>`
 **权限**： `worldedit.clipboard.load`, `worldedit.schematic.load`, `worldedit.schematic.upload`    
-**描述**： Load multiple clipboards<br />The -r flag will apply random rotation    
+**描述**： 读取多个剪切板<br /> -r 标记可以应用随机旋转位置 
 
 ---
 
 ### **Clipboard 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Clipboard命令.java)`|`[`回到顶部`](#总览)`]`
-> (Related commands to copy and pasting blocks: [更多信息](https://goo.gl/z2ScQR))    
+> (跟复制和粘贴方块有关的命令： [更多信息](https://goo.gl/z2ScQR))    
 
 ---
 
 #### `//copy  [-e] [-m]`
 **权限**： `worldedit.clipboard.copy`    
-**描述**： Copy the selection to the clipboard<br />Flags:<br />  -e skips copying entities<br />  -m sets a source mask so that excluded blocks become air<br />  -b copies biomes<br />WARNING: Pasting entities cannot yet be undone!    
+**描述**： 将选区中的内容复制到剪切板中<br />可用标记：<br />  -e 跳过复制实体<br />  -m 设置资源蒙版，蒙版外的方块会作为空气复制<br />  -b 也会复制生物群系<br />警告：实体的粘贴不能被撤销！    
 #### `//flip [<direction>]`
 **权限**： `worldedit.clipboard.flip`    
-**描述**： Flips the contents of the clipboard across the point from which the copy was made.    
+**描述**： 沿着复制发生时的那个点为剪切板中的内容进行镜面翻转。   
 #### `//rotate <y-axis> [<x-axis>] [<z-axis>]`
 **权限**： `worldedit.clipboard.rotate`    
-**描述**： Non-destructively rotate the contents of the clipboard.<br />Angles are provided in degrees and a positive angle will result in a clockwise rotation. Multiple rotations can be stacked. Interpolation is not performed so angles should be a multiple of 90 degrees.    
+**描述**： 不会有破坏性的旋转剪切板中的内容。<br />角度需要输入度数，正数会进行顺时针旋转。你也可以堆叠进行多次旋转。插值是不被接受，且没有任何作用的，所以角度的度数应该是90的倍数。  
 #### `//lazycopy  [-e] [-m]`
 **权限**： `worldedit.clipboard.lazycopy`    
-**描述**： Lazily copy the selection to the clipboard<br />Flags:<br />  -e skips copying entities<br />  -m sets a source mask so that excluded blocks become air<br />  -b copies biomes<br />WARNING: Pasting entities cannot yet be undone!    
+**描述**： 将选区中的内容延迟复制到剪切板中<br />可用标记：<br />  -e 跳过复制实体<br />  -m 设置资源蒙版，蒙版外的方块会作为空气复制<br />  -b 也会复制生物群系<br />警告：实体的粘贴不能被撤销！    
 #### `//place  [-s] [-a] [-o]`
 **权限**： `worldedit.clipboard.place`    
-**描述**： Places the clipboard's contents without applying transformations (e.g. rotate).<br />Flags:<br />  -a skips air blocks<br />  -o pastes at the original position<br />  -s selects the region after pasting    
+**描述**： 不应用任何变化（例如：旋转）放置剪切板的内容。<br />可用参数：<br />  -a 跳过空气方块<br />  -o 粘贴在原位置<br />  -s 在粘贴之后将选区定在粘贴区域        
 #### `//cut [leave-id] [-e] [-m]`
 **权限**： `worldedit.clipboard.cut`    
-**描述**： Copy the selection to the clipboard<br />Flags:<br />  -e skips entity copy<br />  -m sets a source mask so that excluded blocks become air<br />  -b copies biomes<br />WARNING: Cutting and pasting entities cannot yet be undone!    
+**描述**： 将选区剪切到粘贴板之中<br />可用参数：<br />  -e 跳过复制实体<br />  -m 设置资源蒙版，蒙版外的方块会作为空气复制<br />  -b 也会复制生物群系<br />警告：实体的粘贴不能被撤销！ 
 #### `/download `
 **权限**： `worldedit.clipboard.download`    
-**描述**： Downloads your clipboard through the configured web interface    
+**描述**： 通过配置的网页接口下载剪切板的内容   
 #### `/asset [category]`
 **权限**： `worldedit.clipboard.asset`    
-**描述**： Saves your clipboard to the asset web interface    
+**描述**： 将你的剪切板的内容保存到网页资源接口中   
 #### `//paste  [-s] [-a] [-o]`
 **权限**： `worldedit.clipboard.paste`    
-**描述**： Pastes the clipboard's contents.<br />Flags:<br />  -a skips air blocks<br />  -b skips pasting biomes<br />  -e skips pasting entities<br />  -o pastes at the original position<br />  -s selects the region after pasting    
+**描述**： 粘贴剪切板的内容。<br />可用参数：<br />  -a 跳过空气方块<br />  -b 跳过粘贴生物群系<br />  -e 跳过粘贴实体<br />  -o 粘贴到原位置<br />  -s 在粘贴之后将选区定在粘贴区域     
 #### `//lazycut  [-e] [-m]`
 **权限**： `worldedit.clipboard.lazycut`    
-**描述**： Lazily cut the selection to the clipboard<br />Flags:<br />  -e skips entity copy<br />  -m sets a source mask so that excluded blocks become air<br />  -b copies biomes<br />WARNING: Pasting entities cannot yet be undone!    
+**描述**： 将选区中的内容延迟剪切到剪切板之中<br />可用参数：<br />  -e 跳过复制实体<br />  -m 设置资源蒙版，蒙版外的方块会作为空气复制<br />  -b 也会复制生物群系<br />警告：实体的粘贴不能被撤销！    
 #### `/clearclipboard `
 **权限**： `worldedit.clipboard.clear`    
-**描述**： Clear your clipboard    
+**描述**： 清除你的剪切板    
 
 ---
 
