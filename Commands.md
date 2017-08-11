@@ -213,74 +213,74 @@
 **描述**： 设置选区的顶层方块    
 #### `//move [count] [direction] [leave-id] [-s]`
 **权限**： `worldedit.region.move`    
-**描述**： Moves the contents of the selection.<br />  -s flag shifts the selection to the target location.<br />  -b also copies biomes<br />  -e ignores entities<br />  -a ignores air<br />Optionally fills the old location with <leave-id>.    
+**描述**： 将选区中的内容移动。.<br />  -s 标记会将选区换挡到目标位置。<br />  -b 也会复制生物群系<br />  -e 忽略实体<br />  -a 忽略空气<br />自动使用 <leave-id> 填充旧区域。    
 #### `//forest [type] [density]`
 **权限**： `worldedit.region.forest`    
-**描述**： Make a forest within the region    
+**描述**： 在区域内生成森林    
 #### `//flora [density]`
 **权限**： `worldedit.region.flora`    
-**描述**： Make flora within the region    
+**描述**： 在区域内生成植物群
 #### `//deform <expression> [-r] [-o]`
 **权限**： `worldedit.region.deform`    
-**描述**： Deforms a selected region with an expression<br />The expression is executed for each block and is expected<br />to modify the variables x, y and z to point to a new block<br />to fetch. See also tinyurl.com/wesyntax.    
+**描述**： 使用给定的表达式使区域变形<br />表达式对每个方块都会执行，它可以<br />将方块的x，y，z修改到新方块的位置<br />来实现。也见 tinyurl.com/wesyntax。    
 #### `//regen [biome] [seed]`
 **权限**： `worldedit.regen`    
-**描述**： Regenerates the contents of the current selection.<br />This command might affect things outside the selection,<br />if they are within the same chunk.    
+**描述**： 重新生成当前选区中的内容。<br />这条命令也有可能影响选区外的东西，<br />如果它们在相同区块中的话。
 
 ---
 
 ### **Selection 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Selection命令.java)`|`[`回到顶部`](#总览)`]`
-> (Change your selection points, mode or view info about your selection: [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Selection))    
+> (改变你选区的点，选取模式或是查看关于你的选区的信息： [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Selection))    
 
 ---
 
 #### `//count <block> [-d]`
 **权限**： `worldedit.analysis.count`    
-**描述**： Counts the number of a certain type of block    
+**描述**： 为当前选区中某种类型的方块计数    
 #### `//size  [-c]`
 **权限**： `worldedit.selection.size`    
-**描述**： Get information about the selection    
+**描述**： 获取当前选区的信息    
 #### `//expand <amount> [reverse-amount] <direction>`
 **权限**： `worldedit.selection.expand`    
-**描述**： Expand the selection area    
+**描述**： 延展选区区域    
 #### `//shift <amount> [direction]`
 **权限**： `worldedit.selection.shift`    
-**描述**： Shift the selection area    
+**描述**： 移动选区区域    
 #### `//sel [cuboid|extend|poly|ellipsoid|sphere|cyl|convex] [-d]`
-**描述**： Choose a region selector    
+**描述**： 选择选区类型    
 #### `//contract <amount> [reverse-amount] [direction]`
 **权限**： `worldedit.selection.contract`    
-**描述**： Contract the selection area    
+**描述**： 缩小选区区域    
 #### `//pos1 [coordinates]`
 **权限**： `worldedit.selection.pos`    
-**描述**： Set position 1    
+**描述**： 设置选取点1    
 #### `//pos2 [coordinates]`
 **权限**： `worldedit.selection.pos`    
-**描述**： Set position 2    
+**描述**： 设置选取点2   
 #### `//chunk [x,z coordinates] [-s] [-c]`
 **权限**： `worldedit.selection.chunk`    
-**描述**： Set the selection to the chunk you are currently in.<br />With the -s flag, your current selection is expanded<br />to encompass all chunks that are part of it.<br /><br />Specifying coordinates will use those instead of your<br />current position. Use -c to specify chunk coordinates,<br />otherwise full coordinates will be implied.<br />(for example, the coordinates 5,5 are the same as -c 0,0)    
+**描述**： 将选取设置为当前你所在的区块。<br />写入 -s 标记你当前的选区会被延展<br />来包括所有为它的部分的区块。<br /><br />也可以使用给定的坐标，这会替代你的<br />当前位置。使用-c来指定区块坐标，<br />否则就会使用全局坐标。<br />（举个例子，坐标5,5和 -c 0,0 是一样的） 
 #### `//hpos1 `
 **权限**： `worldedit.selection.hpos`    
-**描述**： Set position 1 to targeted block    
+**描述**： 将选取点1设置为目标方块   
 #### `//wand `
 **权限**： `worldedit.wand`    
-**描述**： Get the wand object    
+**描述**： 获取魔杖物品  
 #### `/toggleeditwand `
 **权限**： `worldedit.wand.toggle`    
-**描述**： Toggle functionality of the edit wand    
+**描述**： 切换编辑魔杖的功能启用与否   
 #### `//hpos2 `
 **权限**： `worldedit.selection.hpos`    
-**描述**： Set position 2 to targeted block    
+**描述**： 将选取点2设置为目标方块   
 #### `//outset <amount> [-h] [-v]`
 **权限**： `worldedit.selection.outset`    
-**描述**： Expands the selection by the given amount in all directions.<br />Flags:<br />  -h only expand horizontally<br />  -v only expand vertically    
+**描述**： 使用给定的数值，在所有方向上延展选区。<br />可用标记：<br />  -h 仅会延展横向<br />  -v 仅会延展纵向    
 #### `//distr  [-c] [-d]`
 **权限**： `worldedit.analysis.distr`    
-**描述**： Gets the distribution of blocks in the selection.<br />The -c flag gets the distribution of your clipboard.<br />The -d flag separates blocks by data    
+**描述**： 获得选区内方块的分布情况。<br /> -c 标记会获得你剪切板内容的分布情况。<br /> -d 标记会将方块用数据分割    
 #### `//inset <amount> [-h] [-v]`
 **权限**： `worldedit.selection.inset`    
-**描述**： Contracts the selection by the given amount in all directions.<br />Flags:<br />  -h only contract horizontally<br />  -v only contract vertically    
+**描述**： 使用给定的数值，在所有方向上缩小选区。<br />可用标记：<br />  -h 仅会缩小横向<br />  -v 仅会缩小纵向    
 
 ---
 
