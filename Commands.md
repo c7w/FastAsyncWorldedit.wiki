@@ -141,28 +141,28 @@
 ---
 
 ### **Region 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Region命令.java)`|`[`回到顶部`](#总览)`]`
-> (命令 that operate on regions: [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Region_operations))    
+> (一些对区域起作用的命令： [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Region_operations))    
 
 ---
 
 #### `//replace [from-mask] <to-pattern> [-f]`
 **权限**： `worldedit.region.replace`    
-**描述**： Replace all blocks in the selection with another    
+**描述**： 用给定的方块替换选区中所有另一给定的方块
 #### `//stack [count] [direction] [-s] [-a] [-m]`
 **权限**： `worldedit.region.stack`    
-**描述**： Repeats the contents of the selection.<br />Flags:<br />  -s shifts the selection to the last stacked copy<br />  -a skips air blocks    
+**描述**： 重复选区中的内容<br />标记：<br />  -s 将上一堆叠的选取换挡为最终选区<br />  -a 跳过空气方块
 #### `//set [pattern]`
 **权限**： `worldedit.region.set`    
-**描述**： Set all blocks within selection    
+**描述**： 将选取设置为给定方块    
 #### `//fall [replace] [-m]`
 **权限**： `worldedit.region.fall`    
-**描述**： Make the blocks in the selection fall<br />The -m flag will only fall within the vertical selection.    
+**描述**： 让选区中的方块掉落<br />-m 标记仅会让方块在竖直位置上下落。   
 #### `//faces <block>`
 **权限**： `worldedit.region.faces`    
-**描述**： Build the walls, ceiling, and floor of a selection    
+**描述**： 建造出选区的墙壁，天花板和地板
 #### `//center <block>`
 **权限**： `worldedit.region.center`    
-**描述**： Set the center block(s)    
+**描述**： 设置出选区的中心方块
 #### `//hollow [<thickness>[ <block>]]`
 **权限**： `worldedit.region.hollow`    
 **描述**： Hollows out the object contained in this selection.<br />Optionally fills the hollowed out part with the given block.<br />Thickness is measured in manhattan distance.    
