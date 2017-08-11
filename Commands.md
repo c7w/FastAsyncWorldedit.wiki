@@ -165,52 +165,52 @@
 **描述**： 设置出选区的中心方块
 #### `//hollow [<thickness>[ <block>]]`
 **权限**： `worldedit.region.hollow`    
-**描述**： Hollows out the object contained in this selection.<br />Optionally fills the hollowed out part with the given block.<br />Thickness is measured in manhattan distance.    
+**描述**： 挖空本区域中的物体<br />你可定义挖空的部分用什么方块填充<br />厚度用曼哈顿距离来计算。
 #### `//smooth [iterations] [-n]`
 **权限**： `worldedit.region.smoothsnow`    
-**描述**： Smooths the elevation in the selection.<br />The -n flag makes it only consider naturally occuring blocks.<br />The -s flag makes it only consider snow.    
+**描述**： 平滑化区域的陡峭程度。<br />-n 标记互让它仅更改自然生成的方块。<br />-s 标记让它只更改雪方块。
 #### `//nbtinfo `
 **权限**： `worldedit.nbtinfo`    
-**描述**： View nbt info for a block    
+**描述**： 查看一个方块的NBT信息    
 #### `//setskylight `
 **权限**： `worldedit.light.set`    
-**描述**： Set sky lighting in a selection    
+**描述**： 设置一个选区的天空亮度    
 #### `//line <block> [thickness] [-h]`
 **权限**： `worldedit.region.line`    
-**描述**： Draws a line segment between cuboid selection corners.<br />Can only be used with cuboid selections.<br />Flags:<br />  -h generates only a shell    
+**描述**： 在长方体选择区域的两个角落划出一条对角线线段。<br />仅能够在长方体选区中使用。<br />可用的标记：<br />  -h 仅会生成外形
 #### `//getlighting `
 **权限**： `worldedit.light.fix`    
-**描述**： Get the light at a position    
+**描述**： 获取某位置的亮度信息    
 #### `//overlay <block>`
 **权限**： `worldedit.region.overlay`    
-**描述**： Set a block on top of blocks in the region    
+**描述**： 在给定区域的顶层方块上方覆盖给定方块    
 #### `//wea `
 **权限**： `fawe.admin`    
-**描述**： Bypass region restrictions    
+**描述**： 跳过区域检测限制    
 #### `//wer `
 **权限**： `fawe.worldeditregion`    
-**描述**： Select your current allowed region    
+**描述**： 选择你当前允许的区域    
 #### `//fixlighting `
 **权限**： `worldedit.light.fix`    
-**描述**： Get the light at a position    
+**描述**： 修复某位置的光照    
 #### `//removelight `
 **权限**： `worldedit.light.remove`    
-**描述**： Removing lighting in a selection    
+**描述**： 移除某位置的光照    
 #### `//curve <block> [thickness] [-h]`
 **权限**： `worldedit.region.curve`    
-**描述**： Draws a spline through selected points.<br />Can only be used with convex polyhedral selections.<br />Flags:<br />  -h generates only a shell    
+**描述**： 过选择的点画一条曲线。<br />只能在使用凸多面体选区类型时才能使用。<br />Flags:<br />  -h 仅会生成外形    
 #### `//naturalize `
 **权限**： `worldedit.region.naturalize`    
-**描述**： 3 layers of dirt on top then rock below    
+**描述**： 顶层覆盖3层泥土，下面为石头    
 #### `//walls <block>`
 **权限**： `worldedit.region.walls`    
-**描述**： Build the four sides of the selection    
+**描述**： 围上选区的四边    
 #### `//setblocklight `
 **权限**： `worldedit.light.set`    
-**描述**： Set block lighting in a selection    
+**描述**： 设置选区中的方块亮度    
 #### `//lay <block>`
 **权限**： `worldedit.region.overlay`    
-**描述**： Set the top block in the region    
+**描述**： 设置选区的顶层方块    
 #### `//move [count] [direction] [leave-id] [-s]`
 **权限**： `worldedit.region.move`    
 **描述**： Moves the contents of the selection.<br />  -s flag shifts the selection to the target location.<br />  -b also copies biomes<br />  -e ignores entities<br />  -a ignores air<br />Optionally fills the old location with <leave-id>.    
