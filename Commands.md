@@ -58,85 +58,85 @@
 
 #### `/we threads `
 **权限**： `worldedit.threads`    
-**描述**： Print all thread stacks    
+**描述**： 显示出所有的线程堆栈    
 #### `/we version `
-**描述**： Get WorldEdit/FAWE version    
+**描述**： 获取当前 WorldEdit / FAWE 插件的版本信息
 #### `/we help [<command>]`
 **权限**： `worldedit.help`    
-**描述**： Displays help for FAWE commands    
+**描述**： 显示出 FAWE 插件的命令帮助信息    
 #### `/we debugpaste `
 **权限**： `worldedit.debugpaste`    
-**描述**： Upload debug information to hastebin.com    
+**描述**： 将调试信息上传到 hastebin.com    
 #### `/we changelog `
 **权限**： `worldedit.changelog`    
-**描述**： View the FAWE changelog    
+**描述**： 查看 FAWE 插件的更新日志    
 #### `/we reload `
 **权限**： `worldedit.reload`    
-**描述**： Reload configuration    
+**描述**： 重载插件配置    
 #### `/we tz [timezone]`
-**描述**： Set your timezone for snapshots    
+**描述**： 设置你的快照的时间区域    
 #### `/we cui `
-**描述**： Complete CUI handshake (internal usage)    
+**描述**： 完成 CUI 信息交换（内部开发使用）    
 
 ---
 
 ### **Utility 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Utility命令.java)`|`[`回到顶部`](#总览)`]`
-> (Various utility commands: [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Utilities))    
+> (一些功能命令： [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Utilities))    
 
 ---
 
 #### `/remove <type> <radius>`
 **权限**： `worldedit.remove`    
-**描述**： Remove all entities of a type    
+**描述**： 移除所有指定类型的实体    
 #### `//fill <block> <radius> [depth]`
 **权限**： `worldedit.fill`    
-**描述**： Fill a hole    
+**描述**： 填充一块洞    
 #### `//help [<command>]`
-**描述**： Displays help for WorldEdit commands    
+**描述**： 显示 WorldEdit 插件的帮助命令    
 #### `//drain <radius>`
 **权限**： `worldedit.drain`    
-**描述**： Drain a pool    
+**描述**： 排开一片池塘内的水   
 #### `//removenear <block> [size]`
 **权限**： `worldedit.removenear`    
-**描述**： Remove blocks near you.    
+**描述**： 移除你附近的方块    
 #### `//fillr <block> <radius> [depth]`
 **权限**： `worldedit.fill.recursive`    
-**描述**： Fill a hole recursively    
+**描述**： 递归填充周围的洞    
 #### `//removeabove [size] [height]`
 **权限**： `worldedit.removeabove`    
-**描述**： Remove blocks above your head.    
+**描述**： 移除你头上方的方块    
 #### `//fixlava <radius>`
 **权限**： `worldedit.fixlava`    
-**描述**： Fix lava to be stationary    
+**描述**： 让岩浆静止   
 #### `//removebelow [size] [height]`
 **权限**： `worldedit.removebelow`    
-**描述**： Remove blocks below you.    
+**描述**： 移除你脚下方的方块   
 #### `//fixwater <radius>`
 **权限**： `worldedit.fixwater`    
-**描述**： Fix water to be stationary    
+**描述**： 让水静止   
 #### `//green [radius] [-f]`
 **权限**： `worldedit.green`    
-**描述**： Greens the area    
+**描述**： 绿化半径中的区域  
 #### `//replacenear <size> <from-id> <to-id> [-f]`
 **权限**： `worldedit.replacenear`    
-**描述**： Replace nearby blocks    
+**描述**： 替换附近的方块  
 #### `//snow [radius]`
 **权限**： `worldedit.snow`    
-**描述**： Simulates snow    
+**描述**： 模仿下雪  
 #### `/butcher [radius] [-p] [-l] [-a] [-n] [-g] [-b] [-t] [-f] [-r]`
 **权限**： `worldedit.butcher`    
-**描述**： Kills nearby mobs, based on radius, if none is given uses default in configuration.<br />Flags:<br />  -p also kills pets.<br />  -n also kills NPCs.<br />  -g also kills Golems.<br />  -a also kills animals.<br />  -b also kills ambient mobs.<br />  -t also kills mobs with name tags.<br />  -f compounds all previous flags.<br />  -r also destroys armor stands.<br />  -l currently does nothing.    
+**描述**： 击杀附近的怪物，根据半径，如果没有特别给出半径的话则使用配置文件中的默认半径。<br />可用的标记：<br />  -p 也击杀宠物<br />  -n 也击杀 NPC<br />  -g 也击杀铁傀儡<br />  -a 也击杀动物。<br />  -b 也击杀中立生物<br />  -t 也击杀带有名字的怪物<br />  -f 相当于这以前所有标记的混合<br />  -r 也击杀盔甲架<br />  -l 目前啥都不能干
 #### `//ex [radius]`
 **权限**： `worldedit.extinguish`    
-**描述**： Extinguish nearby fire    
+**描述**： 熄灭周围的火 
 #### `//thaw [radius]`
 **权限**： `worldedit.thaw`    
-**描述**： Thaws the area    
+**描述**： 使周围的区域中的雪与冰熔化  
 #### `//calc <expression>`
 **权限**： `worldedit.calc`    
-**描述**： Evaluate a mathematical expression    
+**描述**： 求一个数学表达式的值  
 #### `//confirm `
-**描述**： Confirm a command    
+**描述**： 确认一条命令   
 
 ---
 
