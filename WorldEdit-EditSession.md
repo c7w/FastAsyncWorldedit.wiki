@@ -1,51 +1,51 @@
-The EditSession is used by WorldEdit to make and record changes to the World. The EditSessionBuilder gives you full control over it. 
- - A world must be provided, see `FaweAPI.getWorld(...)`
+EditSession 是 WorldEdit 用来在世界中制造并记录变化的。EditSessionBuilder 能够让你你完全控制它。
+ - 你必须提供世界，查看 `FaweAPI.getWorld(...)`
 
-Example:
+示例：
 ```Java
 EditSession editSession = new EditSessionBuilder(world).fastmode(true).build();
 ```
-Unset values will revert to their default:
- - player: The player doing the edit (defaults to to null)
- - limit: Block/Entity/Action limit (defaults to player limit or unlimited)
- - changeSet: Stores changes (defaults to config.yml value)
- - allowedRegions: Allowed editable regions (defaults to player's allowed regions, or everywhere)
- - autoQueue: Changes can occur before flushQueue() (defaults true)
- - fastmode: bypasses history (defaults to player fastmode or config.yml console history)
- - checkMemory: If low memory checks are enabled (defaults to player's fastmode or true)
- - combineStages: If history is combined with dispatching (defaults to config value)
- - blockBag: The blockbag to use (defaults to null)
- - eventBus: The eventBus to use (defaults to null)
- - event: The event to call (defaults to null)
+不设置参数会使用它们的默认值：
+ - player: 做出编辑的玩家（默认是 null）
+ - limit: 方块，实体或操作限制（默认是玩家的限制或无限制）
+ - changeSet: 存储变更（默认是 config.yml 中的值）
+ - allowedRegions: 允许可编辑的区域（默认是玩家能够编辑的区域，或是所有地方）
+ - autoQueue: 在 flushQueue() 之前的改变（默认是 true）
+ - fastmode: 跳过记录历史（默认是玩家的快速模式或是 config.yml 中设置不记录历史）
+ - checkMemory: 是否启用内存剩余过低检查（默认是玩家的快速模式是否启用或 true）
+ - combineStages: 历史记录是否结合分配（默认是配置文件中的配置）
+ - blockBag: 使用的 blockbag （默认是 null）
+ - eventBus: 使用的 eventBus （默认是 null）
+ - event: 要调用的事件 （默认是 null）
 
-See: https://github.com/boy0001/FastAsyncWorldedit/blob/master/core/src/main/java/com/boydti/fawe/util/EditSessionBuilder.java
+请查看：https://github.com/boy0001/FastAsyncWorldedit/blob/master/core/src/main/java/com/boydti/fawe/util/EditSessionBuilder.java
 
-Here's a non FAWE example:
+这是非 FAWE 插件的示例：
 ```Java
-// If no player is doing the changes
+// 如果没有玩家做出变更
 EditSession editSession = WorldEdit.getInstance().getEditSessionFactory().getEditSession(worldEditWorld, -1);
-// For a specific player
+// 指定特殊玩家
 editSession = WorldEdit.getInstance().getEditSessionFactory().getEditSession(worldEditWorld, -1, actor);
 
-// Do stuff with the EditSession
+// 用 EditSession 做些什么
 editSession.setBlock(new Vector(x, y, z), new BaseBlock(id, data));
-// All changes will have been made once flushQueue is called
+// 在调用 flushQueue 之后就会开始变更
 editSession.flushQueue();
 ```
 
-Here's a FAWE example:
+这是一个结合 FAWE 插件的示例：
 ```Java
 EditSession editSession = new EditSessionBuilder(world).fastmode(true).build();
 editSession.setBlock(new Vector(x, y, z), new BaseBlock(id, data));
 editSession.flushQueue();
 ```
 
-### Undoing an EditSession
+### 撤销 EditSession 的修改
 Where `editSession` is what you are undoing.
 ```Java
-// Create a new EditSession however you want
+// 用你喜欢的方式创建 EditSession 
 EditSession newEditSession = WorldEdit.getInstance().getEditSessionFactory().getEditSession(editSession.getWorld(), -1, null, null);
-// Undo it
+// 撤销操作
 editSession.undo(newEditSession);
 editSession.flushQueue();
 ```
