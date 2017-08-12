@@ -6,23 +6,33 @@ FAWE 开箱即用，非常有效，但是在限制和队列操作方面的配置
 
 ## 异步操作
 
-WorldEdit by itself tries to finish each edit operation completely in memory before placing any blocks.   WorldEdit also stores undo (history) blocks in memory, which increases memory requirements and with large edits, can cause the server to run out of memory and crash, or cause the edit to fail.  
+WorldEdit 自己会在放置方块之前尝试将每个编辑操作完全储存在内存之中。
 
-FAWE provides most of its speed improvements by running each edit operation in a separate asynchronous thread.  And it starts placing blocks in the world as soon as they are available rather than waiting for the operation to complete.  This lets the overall edit finish much faster.  Also, since blocks are placed when available, they don’t fill up memory.  
+WorldEdit 也会在内存中储存撤销（历史）方块，在大型编辑时这会增加内存的需求，甚至会导致服务器内存溢出崩溃，或导致编辑失败。
 
-FAWE may also be configured to store Undo (History) blocks on disk, which when used with the other improvements, enables FAWE to make nearly unlimited sized edits with minimal impact.  
+FAWE 提供了大量的速度改善，它将每个编辑操作都分割成了异步的线程。
 
-## Limits Settings
+并且只要可以放置方块之时，方块就会开始放置，而不是等待操作完成。
 
-These settings enable you to control the maximum WorldEdit block edit sizes for various groups of users.  The “default” section applies to non–admin users who do not have limit bypass enabled.  See **fawe.bypass** and **fawe.admin** permissions for more info.  
+这让全局编辑的整体速度更快。
 
-You can also define limits for specific groups and enable them using a permission node.  See comments in the default config file listing below.  
+同时，因为方块在准备完毕之时就放置完成，它们不会占用内存空间。
 
-## Queue Settings
+FAWE 也能够配置将撤销（历史）方块储存在硬盘之上，这可以与其他性能的改善搭配使用，最终使 FAWE 近乎可以在最小的影响的情况下完成无限大小的编辑。
 
-Settings in this section enable you to fine tune the asynchronous queue operation to affect memory use and editing speed.   
+## 限制设置
 
-### Local Queues
+这些设置能够让你控制一些用户组一次编辑可以放置的 WorldEdit 方块的数目。“default”（默认）小节就是为非管理组用户和没有权限跳过限制的用户所准备的。
+
+查看 **fawe.bypass** 和 **fawe.admin** 权限来获取更多信息。 
+
+你也能通过使用权限节点来定义某些特定用户组的限制，请查看下方的默认配置文件中的注释行。  
+
+## 队列设置
+
+这小节中的设置能够让你微调异步队列操作，影响内存的使用情况与编辑速度。   
+
+### 本地队列
 
 FAWE runs each Edit command in a separate asynchronous thread from the main server thread, and queues blocks processed by the edit to a per player local queue.  
 
