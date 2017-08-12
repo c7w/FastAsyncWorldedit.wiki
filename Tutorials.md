@@ -1,1 +1,1 @@
-None yet. Feel free to create a new page or video and add the tutorial here.
+目前这里什么都没有。请随意新建一个页面或是在这里上传你的视频或教程。
