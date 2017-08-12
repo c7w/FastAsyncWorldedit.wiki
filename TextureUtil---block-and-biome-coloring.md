@@ -1,45 +1,45 @@
-### Notes:    
- - Put any jars with textures you want (e.g. your `.minecraft/versions/<version>/<version>.jar`) in FastAsyncWorldEdit/textures    
- - Colors are represented as the RGB(A) color integer, it can be obtained with Color#getRGB()    
+### 注意：
+ - 将带有你想要的材质的 jar 文件（例如 `.minecraft/versions/<version>/<version>.jar`）放入 FastAsyncWorldEdit/textures  文件夹中  
+ - 颜色使用 RGB(A) 颜色整数来表示，它可以通过使用 Color#getRGB() 获得。    
     
-### Constructors    
-randomization = blocks will be randomized to have better local color instead of per pixel    
-Complexity is how much color variation is in a blocks texture e.g. quartz block = low, tnt = high    
-minComplexity, maxComplexity are percent values. For mc:1.11 I found 0, 73 suitable values    
+### 构造函数   
+randomization = 方块会随机化拥有更加棒的本地颜色而不是照搬像素
+Complexity 是一个方块的材质有多少种颜色，例如：石英方块就很低，TNT就很高
+minComplexity, maxComplexity 是百分比值，对于 mc:1.11 我找到了 0, 73 为合适的值 
 > TextureUtil tu = Fawe.get().getCachedTextureUtil(randomization, minComplexity, maxComplexity)    
     
-For specific blocks we can use a FilteredTextureUtil, wrapped in a CachedTextureUtil    
+要想指定方块我们可以使用 FilteredTextureUtil，它封包在 CachedTextureUtil 之中    
 > TextureUtil tu = new CachedTextureUtil(new FilteredTextureUtil(Fawe.get().getTextureUtil(), blocks))    
     
-### Methods    
-Get the average color of a block    
+### 方法   
+获得一个方块的平均颜色  
 > tu.getColor(BaseBlock block)     
     
-Get the nearest block to a color    
+获取距离一个颜色最近的方块    
 > tu.getNearestBlock(int color)     
     
-Alias for getNextNearestBlock(getColor(block))    
+getNextNearestBlock(getColor(block)) 的别称    
 > tu.getNearestBlock(BaseBlock block)     
     
-Get the nearest block to a color - if it's an exact match, it returns the next nearest block    
+获取距离一个颜色最近的方块 —— 如果没有精准匹配的话，它会返回下面的最近的方块
 > tu.getNextNearestBlock(int color)     
     
     
-Get the closest glass + block combination for a color.     
-It returns char { int glassCombinedId, int blockCombinedId }    
-The combinedId is (id << 4) + data, see FaweCache.getId(combined), FaweCache.getData(combined)    
+为一种颜色获取最接近的玻璃+方块搭配。
+它会返回 char { int glassCombinedId, int blockCombinedId }    
+combinedId 为 (id << 4) + 数据值，请查看 FaweCache.getId(combined), FaweCache.getData(combined)    
 > tu.getNearestLayer(int color)    
     
-Get the nearest block lighter than this    
+获取比这亮的最近的方块    
 > tu.getLighterBlock(BaseBlock block)    
     
-Get the nearest block lighter than this    
+获取比这暗的最近的方块    
 > tu.getDarkerBaseBlock block)    
     
-Get the BiomeColor object for a biome id    
-Get the biome id from the biome registry    
+从一个生物群系ID获得 BiomeColor 对象    
+从 biomeRegistry 中获得生物群系ID    
 BiomeRegistry biomeRegistry = FaweAPI.getWorld(worldName).getWorldData().getBiomeRegistry()    
 > tu.getBiome(int biome)    
     
-Get the nearest BiomeColor object for a color    
+获得对一个颜色来说最接近的 BiomeColor 对象  
 > tu.getNearestBiome(int color)    
