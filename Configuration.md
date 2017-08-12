@@ -1,8 +1,10 @@
-FAWE works well out of the box, but configuration settings in the Limits and Queue Operation sections may be used to fine–tune FAWE for your server operation.  Refer to the following discussions as well as the comments in the Default Configuration file shown below.  
+FAWE 开箱即用，非常有效，但是在限制和队列操作方面的配置设置对于对你的 FAWE 插件进行微调也很有用。请参考下列的内容以及默认配置文件中的注释行。  
 
-If you make setting changes and encounter problems with edit operations, return to the default setting values before additional fine–tuning attempts.  To reset the config.yml file, delete it and re–start the server or reload FAWE using the **`/fawe`** command.
+如果你将配置更改后发现编辑操作有问题的话，请在进行其他微调操作之前将那一项改成默认设置。
 
-## Asynchronous Operation
+要想重置 config.yml 文件的话，请删除它然后重启服务器或使用 **`/fawe`** 命令重新载入 FAWE 插件。
+
+## 异步操作
 
 WorldEdit by itself tries to finish each edit operation completely in memory before placing any blocks.   WorldEdit also stores undo (history) blocks in memory, which increases memory requirements and with large edits, can cause the server to run out of memory and crash, or cause the edit to fail.  
 
