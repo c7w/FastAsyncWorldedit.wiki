@@ -27,14 +27,14 @@
  - [`Schematic 命令`](#schematic-命令-编辑回到顶部)  （跟 schematic 文件有关的命令）
  - [`剪切板命令`](#clipboard-命令-编辑回到顶部)  （跟复制和粘贴方块有关的命令： [更多信息](https://goo.gl/z2ScQR)）
  - [`生成命令`](#generation-命令-编辑回到顶部)  （创建结构或特性： [更多信息](https://goo.gl/KuLFRW)）
- - [`生物群系命令`](#biome-命令-编辑回到顶部)  （改变，列出或插入生物群系）
+ - [`生物群系命令`](#biome-命令-编辑回到顶部)  （改变，列出或检查生物群系）
  - [`Anvil 命令`](#anvil-命令-编辑回到顶部)  （操纵超大量的方块： [更多信息](https://github.com/c7w/FastAsyncWorldedit/wiki/Anvil-API)）
  - [`超级镐子命令`](#super-pickaxe-命令-编辑回到顶部)  （超级镐子命令： [更多信息](https://goo.gl/aBtGHo)）
  - [`导航命令`](#navigation-命令-编辑回到顶部)  （关于让玩家在地上移动的命令： [更多信息](https://goo.gl/uQTUiT)）
  - [`快照命令`](#snapshot-命令-编辑回到顶部)  （列出，读取或查看有关快照的更多信息）
  - [`快照功能命令`](#snapshot-util-命令-编辑回到顶部)  （[更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Snapshots)）
  - [`脚本命令`](#scripting-命令-编辑回到顶部)  （运行 craftscripts 脚本： [更多信息](https://goo.gl/dHDxLG)）
- - [`区块命令`](#chunk-命令-编辑回到顶部)  （[旧版] 插入区块：[更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Chunk_tools)）
+ - [`区块命令`](#chunk-命令-编辑回到顶部)  （[旧版] 检索区块：[更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Chunk_tools)）
  - [`选项命令`](#options-命令-编辑回到顶部)  （玩家切换，设置与显示物品信息）
  - [`笔刷选项命令`](#brush-options-命令-编辑回到顶部)  （工具命令）
  - [`工具命令`](#tool-命令-编辑回到顶部)  （将某些功能绑定到持有的物品上： [更多信息](https://goo.gl/xPnPxj)）
@@ -425,19 +425,19 @@
 ---
 
 ### **Biome 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Biome命令.java)`|`[`回到顶部`](#总览)`]`
-> (Change, list and inspect biomes)    
+> (改变，列出或检查生物群系)    
 
 ---
 
 #### `//setbiome <biome> [-p]`
 **权限**： `worldedit.biome.set`    
-**描述**： Set the biome of the region.<br />By default use all the blocks contained in your selection.<br />-p use the block you are currently in    
+**描述**： 设置区域的生物群系。<br />默认生成的生物群系会使用你选区中所有的方块构成。<br />-p 会使用你当前所在的区块。   
 #### `/biomeinfo  [-p] [-t]`
 **权限**： `worldedit.biome.info`    
-**描述**： Get the biome of the block.<br />By default use all the blocks contained in your selection.<br />-t use the block you are looking at.<br />-p use the block you are currently in    
+**描述**： 获取区块的生物群系。<br />默认获取的生物群系会检测你选区中所有的方块。<br />-t 使用你正在看着的那个区块。<br />-p 会使用你当前所在的区块。   
 #### `/biomelist [page]`
 **权限**： `worldedit.biome.list`    
-**描述**： Gets all biomes available.    
+**描述**： 获取所有可用的生物群系。    
 
 ---
 
@@ -448,118 +448,118 @@
 
 #### `/anvil count <ids> [-d]`
 **权限**： `worldedit.anvil.count`    
-**描述**： Count blocks in a selection    
+**描述**： 为选区中的方块计数    
 #### `/anvil replace [from-block] <to-block>`
 **权限**： `worldedit.anvil.replace`    
-**描述**： Replace all blocks in the selection with another    
+**描述**： 用一种方块替换选区中的所有另一种方块    
 #### `/anvil replaceall <folder> [from-block] <to-block> [-d] [-f]`
 **权限**： `worldedit.anvil.replaceall`    
-**描述**： Replace all blocks in the selection with another<br />The -d flag disabled wildcard data matching    
+**描述**： 用另一种方块替换选区中的所有方块<br /> -d 标记会禁用通配符的匹配    
 #### `/anvil copy `
 **权限**： `worldedit.anvil.copychunks`    
-**描述**： Lazily copy chunks to your anvil clipboard    
+**描述**： 将区块延迟复制到你的anvil剪切板中    
 #### `/anvil paste  [-c]`
 **权限**： `worldedit.anvil.pastechunks`    
-**描述**： Paste the chunks from your anvil clipboard.<br />The -c flag will align the paste to the chunks.    
+**描述**： 从anvil剪切板将内容粘贴出来。<br /> -c 标记会调整将内容粘贴到区块中。  
 #### `/anvil distr `
 **权限**： `worldedit.anvil.distr`    
-**描述**： Replace all blocks in the selection with another    
+**描述**： 用另一种方块替换选区中的所有方块   
 #### `/anvil trimallplots `
 **权限**： `worldedit.anvil.trimallplots`    
-**描述**： Trim chunks in a Plot World<br />Unclaimed chunks will be deleted<br />Unmodified chunks will be deleted<br />Use -v to also delete unvisited chunks    
+**描述**： 修剪地皮世界中的区块<br />未认领的区块会被删除<br />未修改的区块会被删除<br />使用 -v 来删除没有人去过的区块    
 #### `/anvil countall <folder> [hasSky] <id> [-d]`
 **权限**： `worldedit.anvil.countall`    
-**描述**： Count all blocks in a world    
+**描述**： 为世界中的方块计数    
 #### `/anvil clear `
 **权限**： `worldedit.anvil.clear`    
-**描述**： Clear the chunks in a selection (delete without defrag)    
+**描述**： 清除选区的区块（不整理磁盘碎片就删除）    
 #### `/anvil removelayers <id>`
 **权限**： `worldedit.anvil.removelayer`    
-**描述**： Remove if all the selected layers in a chunk match the provided id    
+**描述**： 如果某一区块的顶层方块全部都匹配提供的方块类型的话，就移除顶层方块。   
 #### `/anvil replacepattern [from-mask] <to-pattern>`
 **权限**： `worldedit.anvil.replace`    
-**描述**： Replace all blocks in the selection with a pattern    
+**描述**： 移除选区内所有匹配模型的方块    
 #### `/anvil remapall <folder>`
 **权限**： `worldedit.anvil.remapall`    
-**描述**： Remap the world between MCPE/PC values    
+**描述**： 将世界在MCPE和PC的存档格式之间转换    
 #### `/anvil deletealloldregions <folder> <time>`
 **权限**： `worldedit.anvil.deletealloldregions`    
-**描述**： Delete regions which haven't been accessed in a certain amount of time<br />You can use seconds (s), minutes (m), hours (h), days (d), weeks (w), years (y)<br />(months are not a unit of time)<br />E.g. 8h5m12s    
+**描述**： 移除一段时间内没有人进入的区域<br />你可以使用秒 (s), 分钟 (m), 小时 (h), 天 (d), 周 (w),和 年 (y) 来计算时间<br />(请注意：月份不是计算时间的单位)<br />举个例子： 8h5m12s    
 #### `/anvil replaceallpattern <folder> [from-block] <to-pattern> [-d] [-m]`
 **权限**： `worldedit.anvil.replaceall`    
-**描述**： Replace all blocks in the selection with another    
+**描述**： 将选区中所有的方块替换成另一种    
 #### `/anvil deleteallunvisited <folder> <age-ticks> [file-age=60000]`
 **权限**： `worldedit.anvil.deleteallunvisited`    
-**描述**： Delete all chunks which haven't been occupied for `age-ticks` (20t = 1s) and <br />Have not been accessed since `file-duration` (ms) after creation and<br />Have not been used in the past `chunk-inactivity` (ms)The auto-save interval is the recommended value for `file-duration` and `chunk-inactivity`    
+**描述**： 移除所有加载时间没有到指定整数刻的区块(20t = 1s) and <br />在创建文件后的文件持续时间 `file-duration` (ms) 内不能访问<br />没有在过去的 `chunk-inactivity` (ms)中使用。自动保存的间隔推荐是 `file-duration` 和 `chunk-inactivity`   的值  
 
 ---
 
 ### **Super Pickaxe 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/SuperPickaxe命令.java)`|`[`回到顶部`](#总览)`]`
-> (Super-pickaxe commands: [更多信息](https://goo.gl/aBtGHo))    
+> (超级镐子相关命令： [更多信息](https://goo.gl/aBtGHo))    
 
 ---
 
 #### `/sp recur <radius>`
 **权限**： `worldedit.superpickaxe.recursive`    
-**描述**： Enable the recursive super pickaxe pickaxe mode    
+**描述**： 启用递归超级镐子模式    
 #### `/sp area <radius>`
 **权限**： `worldedit.superpickaxe.area`    
-**描述**： Enable the area super pickaxe pickaxe mode    
+**描述**： 启用区域超级镐子模式    
 #### `/sp single `
 **权限**： `worldedit.superpickaxe`    
-**描述**： Enable the single block super pickaxe mode    
+**描述**： 启用单个方块的超级镐子模式    
 
 ---
 
 ### **Navigation 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Navigation命令.java)`|`[`回到顶部`](#总览)`]`
-> (命令 for moving the player around: [更多信息](https://goo.gl/uQTUiT))    
+> (关于玩家在地面上移动的相关命令： [更多信息](https://goo.gl/uQTUiT))    
 
 ---
 
 #### `/descend [# of floors]`
 **权限**： `worldedit.navigation.descend`    
-**描述**： Go down a floor    
+**描述**： 向下降一层    
 #### `/ascend [# of levels]`
 **权限**： `worldedit.navigation.ascend`    
-**描述**： Go up a floor    
+**描述**： 向上升一层    
 #### `/thru `
 **权限**： `worldedit.navigation.thru.command`    
-**描述**： Passthrough walls    
+**描述**： 穿过墙壁    
 #### `/jumpto [world,x,y,z]`
 **权限**： `worldedit.navigation.jumpto.command`    
-**描述**： Teleport to a location    
+**描述**： 传送到某一位置    
 #### `/ceil [clearance] [-f] [-g]`
 **权限**： `worldedit.navigation.ceiling`    
-**描述**： Go to the celing    
+**描述**： 去天花板上    
 #### `/up <block> [-f] [-g]`
 **权限**： `worldedit.navigation.up`    
-**描述**： Go upwards some distance    
+**描述**： 向上移动一段距离    
 #### `/unstuck `
 **权限**： `worldedit.navigation.unstuck`    
-**描述**： Escape from being stuck inside a block    
+**描述**： 在卡在方块中的情况下逃脱    
 
 ---
 
 ### **Snapshot 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Snapshot命令.java)`|`[`回到顶部`](#总览)`]`
-> (List, load and view information related to snapshots)    
+> (列出，读取快照以及查看跟快照有关的信息)    
 
 ---
 
 #### `/snapshotlist [num]`
 **权限**： `worldedit.snapshots.list`    
-**描述**： List snapshots    
+**描述**： 列出某一快照    
 #### `/snapshotafter <date>`
 **权限**： `worldedit.snapshots.restore`    
-**描述**： Choose the nearest snapshot after a date    
+**描述**： 选择距离一个时间最近的快照，快照发布时间在该时间之后    
 #### `/snapshotbefore <date>`
 **权限**： `worldedit.snapshots.restore`    
-**描述**： Choose the nearest snapshot before a date    
+**描述**： 选择距离一个时间最近的快照，快照发布时间在该时间之前    
 #### `/snapshotuse <snapshot>`
 **权限**： `worldedit.snapshots.restore`    
-**描述**： Choose a snapshot to use    
+**描述**： 选择要使用的快照    
 #### `/snapshotsel <index>`
 **权限**： `worldedit.snapshots.restore`    
-**描述**： Choose the snapshot based on the list id    
+**描述**： 选择根据列表ID排序的某一快照    
 
 ---
 
@@ -570,425 +570,425 @@
 
 #### `/restore [snapshot]`
 **权限**： `worldedit.snapshots.restore`    
-**描述**： Restore the selection from a snapshot    
+**描述**： 从某一快照恢复选区    
 
 ---
 
 ### **Scripting 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Scripting命令.java)`|`[`回到顶部`](#总览)`]`
-> (Run craftscripts: [更多信息](https://goo.gl/dHDxLG))    
+> (执行 CraftScript 脚本 [更多信息](https://goo.gl/dHDxLG))    
 
 ---
 
 #### `/cs <filename> [args...]`
 **权限**： `worldedit.scripting.execute`    
-**描述**： Execute a CraftScript    
+**描述**： 执行一个 CraftScript 脚本    
 #### `/.s [args...]`
 **权限**： `worldedit.scripting.execute`    
-**描述**： Execute last CraftScript    
+**描述**： 执行上一个 CraftScript 脚本    
 
 ---
 
 ### **Chunk 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Chunk命令.java)`|`[`回到顶部`](#总览)`]`
-> ([legacy] Inspect chunks: [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Chunk_tools))    
+> ([旧版] 检索区块： [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Chunk_tools))    
 
 ---
 
 #### `/chunkinfo `
 **权限**： `worldedit.chunkinfo`    
-**描述**： Get information about the chunk that you are inside    
+**描述**： 获得你当前所在的区块的有关信息    
 #### `/listchunks `
 **权限**： `worldedit.listchunks`    
-**描述**： List chunks that your selection includes    
+**描述**： 列出你的选取包括的区块    
 #### `/delchunks `
 **权限**： `worldedit.delchunks`    
-**描述**： Deprecated, use anvil commands    
+**描述**： 已过期，请使用 anvil 命令    
 
 ---
 
 ### **Options 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Options命令.java)`|`[`回到顶部`](#总览)`]`
-> (Player toggles, settings and item info)    
+> (玩家切换设置和物品信息)    
 
 ---
 
 #### `//searchitem <query> [-b] [-i]`
-**描述**： Searches for an item.<br />Flags:<br />  -b only search for blocks<br />  -i only search for items    
+**描述**： 搜索某个物品。<br />Flags:<br />  -b 仅搜索方块<br />  -i 仅搜索物品    
 #### `//gtransform [transform]`
 **权限**： `worldedit.global-trasnform`    
-**描述**： Set the global transform    
+**描述**： 获取全局变换式    
 #### `//toggleplace `
-**描述**： Switch between your position and pos1 for placement    
+**描述**： 在你当前位置和第一个选取点直接切换位置    
 #### `//tips `
-**描述**： Toggle FAWE tips    
+**描述**： 切换FAWE提示是否开启    
 #### `//gsmask [mask]`
 **权限**： `worldedit.global-mask`    
-**描述**： The global source mask applies to all edits you do and masks based on the source blocks (e.g. the blocks in your clipboard)    
+**描述**： 能够应用给你的所有编辑的全局资源蒙版，你做出的资源性更改符合本蒙版（例如：剪切板中的方块）    
 #### `//gmask [mask]`
 **权限**： `worldedit.global-mask`    
-**描述**： The global destination mask applies to all edits you do and masks based on the destination blocks (i.e. the blocks in the world).    
+**描述**： 能够应用给你的所有编辑的全局目标蒙版，你所有的目标性更改都符合本蒙版（例如：世界中的方块）   
 #### `//fast [on|off]`
 **权限**： `worldedit.fast`    
-**描述**： Toggles FAWE undo    
+**描述**： 切换FAWE插件能否进行撤销操作    
 
 ---
 
 ### **Brush Options 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/BrushOptions命令.java)`|`[`回到顶部`](#总览)`]`
-> (Tool commands)    
+> (工具命令)    
 
 ---
 
 #### `/target [mode]`
-**描述**： Toggle between different target modes    
+**描述**： 在不同的目标模式之间切换    
 #### `/size [pattern]`
 **权限**： `worldedit.brush.options.size`    
-**描述**： Set the brush size    
+**描述**： 设置笔刷大小    
 #### `//listbrush [mine|<filter>] [page=1] [-d] [-n] [-p]`
 **权限**： `worldedit.brush.list`    
-**描述**： List all brushes in the brush directory<br /> -p <page> prints the requested page    
+**描述**： 列出所有笔刷路径下的笔刷<br /> -p <页码数> 会列出指定页面    
 #### `/mask [mask]`
 **权限**： `worldedit.brush.options.mask`    
-**描述**： Set the brush destination mask    
+**描述**： 设置笔刷的目标蒙版    
 #### `/range [pattern]`
 **权限**： `worldedit.brush.options.range`    
-**描述**： Set the brush range    
+**描述**： 设置笔刷的范围    
 #### `/transform [transform]`
 **权限**： `worldedit.brush.options.transform`    
-**描述**： Set the brush transform    
+**描述**： 设置笔刷的变换式    
 #### `/mat [pattern]`
 **权限**： `worldedit.brush.options.material`    
-**描述**： Set the brush material    
+**描述**： 设置笔刷的材料    
 #### `/patterns [page=1|search|pattern]`
-**描述**： Patterns determine what blocks are placed<br /> - Use [brackets] for arguments<br /> - Use , to OR multiple<br />e.g. #surfacespread[10][#existing],andesite<br />更多信息: https://git.io/vSPmA    
+**描述**： 模型可以决定哪些方块被放置<br /> - 使用[括号]来输入参数<br /> - 使用 , 来代表 或 的分割<br />举个例子： #surfacespread[10][#existing],andesite<br />更多信息: https://git.io/vSPmA    
 #### `/savebrush [name]`
 **权限**： `worldedit.brush.save`    
-**描述**： Save your current brush<br />use the -g flag to save globally    
+**描述**： 保存你当前的笔刷<br />使用 -g 标记来做出全局储存    
 #### `/loadbrush [name]`
 **权限**： `worldedit.brush.load`    
-**描述**： load a brush    
+**描述**： 读取笔刷    
 #### `/transforms [page=1|search|transform]`
-**描述**： Transforms modify how a block is placed<br /> - Use [brackets] for arguments<br /> - Use , to OR multiple<br /> - Use & to AND multiple<br />更多信息: https://git.io/v9KHO    
+**描述**： 变换方块被放置的方式<br /> - 使用[括号]来输入参数<br /> - 使用 , 来代表 或 的分割<br /> - 使用 & 来表示 和 的分割<br />更多信息: https://git.io/v9KHO    
 #### `/primary [brush arguments]`
-**描述**： Set the right click brush    
+**描述**： 设置右键点击激活的笔刷    
 #### `// [on|off]`
 **权限**： `worldedit.superpickaxe`    
-**描述**： Toggle the super pickaxe function    
+**描述**： 切换超级镐子功能    
 #### `/targetmask [mask]`
-**描述**： Set the targeting mask    
+**描述**： 设置目标蒙版     
 #### `/none `
-**描述**： Unbind a bound tool from your current item    
+**描述**： 从当前物品上解除绑定功能    
 #### `/visualize [mode=0]`
-**描述**： Toggle between different visualization modes<br />0 = No visualization<br />1 = Single block at target position<br />2 = Glass showing what blocks will be changed    
+**描述**： 在不同的预览模式之间进行切换<br />0 = 没有预览<br />1 = 预览单个目标方块<br />2 = 用玻璃预览所有将会改变的方块    
 #### `/scroll [none|clipboard|mask|pattern|range|size|visual|target]`
-**描述**： Toggle between different target modes    
+**描述**： 在不同的目标模式之间进行切换    
 #### `/secondary [brush arguments]`
-**描述**： Set the left click brush    
+**描述**： 设置左键点击激活的笔刷    
 #### `/smask [mask]`
 **权限**： `worldedit.brush.options.mask`    
-**描述**： Set the brush source mask    
+**描述**： 设置笔刷的资源蒙版    
 #### `/masks [page=1|search|mask]`
-**描述**： Masks determine if a block can be placed<br /> - Use [brackets] for arguments<br /> - Use , to OR multiple<br /> - Use & to AND multiple<br />e.g. >[stone,dirt],#light[0][5],$jungle<br />更多信息: https://git.io/v9r4K    
+**描述**： 能够决定方块能否被放置的蒙版<br /> - 使用[括号]来输入参数<br /> - 使用 , 来代表 或 的分割<br /> - 使用 & 来表示 和 的分割<br />举个例子： >[stone,dirt],#light[0][5],$jungle<br />更多信息: https://git.io/v9r4K    
 
 ---
 
 ### **Tool 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Tool命令.java)`|`[`回到顶部`](#总览)`]`
-> (Bind functions to held items: [更多信息](https://goo.gl/xPnPxj))    
+> (将某些功能绑定到持有的物品之上： [更多信息](https://goo.gl/xPnPxj))    
 
 ---
 
 #### `/tool tree [type]`
 **权限**： `worldedit.tool.tree`    
-**描述**： Tree generator tool    
+**描述**： 生成树的工具    
 #### `/tool repl <block>`
 **权限**： `worldedit.tool.replacer`    
-**描述**： Block replacer tool    
+**描述**： 方块替换工具    
 #### `/tool info `
 **权限**： `worldedit.tool.info`    
-**描述**： Block information tool    
+**描述**： 方块信息工具    
 #### `/tool lrbuild <leftclick block> <rightclick block>`
 **权限**： `worldedit.tool.lrbuild`    
-**描述**： Long-range building tool    
+**描述**： 大范围建筑工具    
 #### `/tool cycler `
 **权限**： `worldedit.tool.data-cycler`    
-**描述**： Block data cycler tool    
+**描述**： 方块数据值循环工具    
 #### `/tool deltree `
 **权限**： `worldedit.tool.deltree`    
-**描述**： Floating tree remover tool    
+**描述**： 移除漂浮的树的工具    
 #### `/tool inspect `
 **权限**： `worldedit.tool.inspect`    
-**描述**： Chooses the inspect brush    
+**描述**： 选择检查笔刷    
 #### `/tool floodfill <pattern> <range>`
 **权限**： `worldedit.tool.flood-fill`    
-**描述**： Flood fill tool    
+**描述**： 池塘填充工具    
 #### `/tool farwand `
 **权限**： `worldedit.tool.farwand`    
-**描述**： Wand at a distance tool    
+**描述**： 远程选区工具    
 
 ---
 
 ### **Brush 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Brush命令.java)`|`[`回到顶部`](#总览)`]`
-> (命令 to build and draw from far away. [更多信息](https://git.io/vSPYf))    
+> (从远程建筑与涂画的工具。 [更多信息](https://git.io/vSPYf))    
 
 ---
 
 #### `/brush copypaste [depth=5]`
 **权限**： `worldedit.brush.copy`    
-**描述**： Left click the base of an object to copy.<br />Right click to paste<br />The -r flag Will apply random rotation on paste<br />Note: Works well with the clipboard scroll action<br />Video: https://www.youtube.com/watch?v=RPZIaTbqoZw    
+**描述**： 左键点击一个物体的底座来复制。<br />右键点击来粘贴<br /> -r 标记能够在粘贴时应用随机旋转<br />注意：能和剪切板滚动一起搭配使用<br />视频： https://www.youtube.com/watch?v=RPZIaTbqoZw    
 #### `/brush command <radius> [cmd1;cmd2...]`
 **权限**： `worldedit.brush.command`    
-**描述**： Run the commands at the clicked position.<br /> - Your selection will be expanded to the specified size around each point<br /> - Placeholders: {x}, {y}, {z}, {world}, {size}    
+**描述**： 在点击的位置执行一条命令。<br /> - 你的选区会延展到包括该点<br /> - 可用的变量： {x}, {y}, {z}, {world}, {size}    
 #### `/brush populateschematic <mask> <file|folder|url> [radius=30] [points=5] [-r]`
 **权限**： `worldedit.brush.populateschematic`    
-**描述**： Chooses the scatter schematic brush.<br />The -r flag will apply random rotation    
+**描述**： 选择分散型schematic笔刷。<br /> -r 标记能够应用随机旋转    
 #### `/brush scmd <scatter-radius> <points> <cmd-radius=1> <cmd1;cmd2...>`
 **权限**： `worldedit.brush.scattercommand`    
-**描述**： Run commands at random points on a surface<br /> - The scatter radius is the min distance between each point<br /> - Your selection will be expanded to the specified size around each point<br /> - Placeholders: {x}, {y}, {z}, {world}, {size}    
+**描述**： 在表面的随机一点执行命令<br /> - 分散的半径是每个点之间的最小距离<br /> - 你的选区会延展到包括该点<br /> - 可用的变量： {x}, {y}, {z}, {world}, {size}     
 #### `/brush erode [radius=5]`
 **权限**： `worldedit.brush.erode`    
-**描述**： Erodes terrain    
+**描述**： 侵蚀地形    
 #### `/brush pull [radius=5]`
 **权限**： `worldedit.brush.pull`    
-**描述**： Pull terrain towards you    
+**描述**： 将地形推向你    
 #### `/brush blendball [radius=5]`
 **权限**： `worldedit.brush.blendball`    
-**描述**： Smooths and blends terrain<br />Pic: https://i.imgur.com/cNUQUkj.png -> https://i.imgur.com/hFOFsNf.png    
+**描述**： 平滑化，混合化地形<br />图片： https://i.imgur.com/cNUQUkj.png -> https://i.imgur.com/hFOFsNf.png    
 #### `/brush stencil <pattern> [radius=5] [file|#clipboard|imgur=null] [rotation=360] [yscale=1.0]`
 **权限**： `worldedit.brush.stencil`    
-**描述**： Use a height map to paint any surface.<br />The -w flag will only apply at maximum saturation<br />The -r flag will apply random rotation    
+**描述**： 使用高度图来画出地形表面。<br /> -w 标记仅会应用于最大饱和度<br /> -r 标记会应用随机旋转    
 #### `/brush splatter <pattern> [radius=5] [seeds=1] [recursion=5] [solid=true]`
 **权限**： `worldedit.brush.splatter`    
-**描述**： Sets a bunch of blocks randomly on a surface.<br />Pic: https://i.imgur.com/hMD29oO.png<br />Example: /br splatter stone,dirt 30 15<br />Note: The seeds define how many splotches there are, recursion defines how large, solid defines whether the pattern is applied per seed, else per block.    
+**描述**： 设置物体表面为随机方块。<br />图片： https://i.imgur.com/hMD29oO.png<br />使用示例： /br splatter stone,dirt 30 15<br />注意：种子决定着会有多少斑点，递归次数决定着其大小，solid决定着模型是按照每个种子应用还是每个方块应用。    
 #### `/brush cylinder <block> [radius=2] [height=1] [-h]`
 **权限**： `worldedit.brush.cylinder`    
-**描述**： Creates a cylinder.<br />The -h flag creates hollow cylinders instead.    
+**描述**： 创建圆柱体。<br /> -h 标记会创建空心的圆柱体。    
 #### `/brush shatter <pattern> [radius=10] [count=10]`
 **权限**： `worldedit.brush.shatter`    
-**描述**： Creates uneven lines separating terrain into multiple pieces<br />Pic: https://i.imgur.com/2xKsZf2.png    
+**描述**： 创建将地形分成多个部分的不均匀的线<br />图片： https://i.imgur.com/2xKsZf2.png    
 #### `/brush circle <pattern> [radius=5]`
 **权限**： `worldedit.brush.sphere`    
-**描述**： Creates a circle which revolves around your facing direction.<br />Note: Decrease brush radius, and enabled visualization to assist with placement mid-air    
+**描述**： 围绕着你看向的方向创建一个圆。<br />注意：无视笔刷的半径，并且启用预览可以帮助你看到将要放置的东西    
 #### `/brush smooth [size=2] [iterations=4] [-n]`
 **权限**： `worldedit.brush.smooth`    
-**描述**： Chooses the terrain softener brush.<br />The -n flag makes it only consider naturally occurring blocks.    
+**描述**： 选择地形平滑化笔刷。<br /> -n 标记会只让它更改自然生成的方块。    
 #### `/brush ex [radius=5]`
 **权限**： `worldedit.brush.ex`    
-**描述**： Shortcut fire extinguisher brush    
+**描述**： 火焰熄灭笔刷的快捷方式    
 #### `/brush gravity [radius=5] [-h]`
 **权限**： `worldedit.brush.gravity`    
-**描述**： This brush simulates the affect of gravity.<br />The -h flag makes it affect blocks starting at the world's max y, instead of the clicked block's y + radius.    
+**描述**： 这个笔刷会模仿重力的作用。<br /> -h 标记能够让它从世界的最大Y坐标开始计算，而不是点击方块的Y坐标。    
 #### `/brush sspl <pattern> [size=0] [tension=0] [bias=0] [continuity=0] [quality=10]`
 **权限**： `worldedit.brush.surfacespline`    
-**描述**： Create a spline on the surface<br />Video: https://www.youtube.com/watch?v=zSN-2jJxXlM    
+**描述**： 在地面上创建一条曲线。<br />视频： https://www.youtube.com/watch?v=zSN-2jJxXlM    
 #### `/brush spline <pattern>`
 **权限**： `worldedit.brush.spline`    
-**描述**： Click to select some objects,click the same block twice to connect the objects.<br />Insufficient brush radius, or clicking the the wrong spot will result in undesired shapes. The shapes must be simple lines or loops.<br />Pic1: http://i.imgur.com/CeRYAoV.jpg -> http://i.imgur.com/jtM0jA4.png<br />Pic2: http://i.imgur.com/bUeyc72.png -> http://i.imgur.com/tg6MkcF.png    
+**描述**： 点击一些物体，然后再次点击相同的方块来让你的物体之间进行连接。<br />笔刷半径设置过小，或是点击位置错误或导致变形。形状必须是简单的线条或者封闭的环形。<br />图片： http://i.imgur.com/CeRYAoV.jpg -> http://i.imgur.com/jtM0jA4.png<br />图片2： http://i.imgur.com/bUeyc72.png -> http://i.imgur.com/tg6MkcF.png    
 #### `/brush surface <pattern> [radius=5]`
 **权限**： `worldedit.brush.surface`    
-**描述**： Use a height map to paint any surface.<br />The -w flag will only apply at maximum saturation<br />The -r flag will apply random rotation    
+**描述**： 使用高度图来画出表面。<br /> -w 标记仅会应用于最大饱和度<br /> -r 标记会应用随机旋转    
 #### `/brush layer <radius> [color|<pattern1> <patern2>...]`
 **权限**： `worldedit.brush.layer`    
-**描述**： Replaces terrain with a layer.<br />Example: /br layer 5 95:1 95:2 35:15 - Places several layers on a surface<br />Pic: https://i.imgur.com/XV0vYoX.png    
+**描述**： 使用覆盖层来替换地形。<br />示例：/br layer 5 95:1 95:2 35:15 - 会在地面上放置一些覆盖层<br />图片： https://i.imgur.com/XV0vYoX.png    
 #### `/brush sphere <pattern> [radius=2] [-h]`
 **权限**： `worldedit.brush.sphere`    
-**描述**： Creates a sphere.<br />The -h flag creates hollow spheres instead.    
+**描述**： 创建一个球体。<br /> -h 标记能够创建中空的球体。    
 #### `/brush clipboard `
 **权限**： `worldedit.brush.clipboard`    
-**描述**： Chooses the clipboard brush.<br />The -a flag makes it not paste air.<br />Without the -p flag, the paste will appear centered at the target location. With the flag, then the paste will appear relative to where you had stood relative to the copied area when you copied it.    
+**描述**： 选择剪切板笔刷。<br /> -a 标记会使其不会粘贴空气方块。<br />不输入 -p 标记，粘贴后的内容的中心会出现在目标位置。输入该标记后，粘贴内容所在的位置就会根据你在复制内容时所站的位置而定义了。   
 #### `/brush recursive <pattern-to> [radius=5]`
 **权限**： `worldedit.brush.recursive`    
-**描述**： Set all connected blocks<br />The -d flag Will apply in depth first order<br />Note: Set a mask to recurse along specific blocks    
+**描述**： 设置所有连接起来的方块。<br /> -d 标记会应用深度优先的顺序<br />注意：设置蒙版可以递归指定的方块    
 #### `/brush scatter <pattern> [radius=5] [points=5] [distance=1] [-o]`
 **权限**： `worldedit.brush.scatter`    
-**描述**： Set a number of blocks randomly on a surface each a certain distance apart.<br /> The -o flag will overlay the block<br />Video: https://youtu.be/RPZIaTbqoZw?t=34s    
+**描述**： 在地面上随机放置方块，每两个方块之间有某种距离的联系。<br />  -o 标记会覆盖原方块<br />视频： https://youtu.be/RPZIaTbqoZw?t=34s    
 #### `/brush line <pattern> [radius=0] [-h] [-s] [-f]`
 **权限**： `worldedit.brush.line`    
-**描述**： Create lines.<br />The -h flag creates only a shell<br />The -s flag selects the clicked point after drawing<br />The -f flag creates a flat line    
+**描述**： 创建线段。<br /> -h 标记仅会创建外壳<br /> -s 标记在创建之后会选择点击的点。<br /> -f 标记会创建平坦的线段。    
 #### `/brush height [radius=5] [file|#clipboard|imgur=null] [rotation=0] [yscale=1.00] [-h]`
 **权限**： `worldedit.brush.height`    
-**描述**： This brush raises and lowers land.<br /> - The `-r` flag enables random off-axis rotation<br /> - The `-l` flag will work on snow layers<br /> - The `-s` flag disables smoothing<br />Note: Note: Use a negative yscale to reduce height<br />Snow Pic: https://i.imgur.com/Hrzn0I4.png    
+**描述**： 这个笔刷可以使地形上升或下降。<br /> -  `-r` 标记启用随机坐标旋转<br /> -  `-l` 标记也会在某些雪层中工作<br /> -  `-s` 标记禁用平滑<br />注意！注意！如果你要降低地形的话请将yscale的值设置为负数<br />雪的图片： https://i.imgur.com/Hrzn0I4.png    
 #### `/brush butcher [radius=5] [-p] [-l] [-a] [-n] [-g] [-b] [-t] [-f] [-r]`
 **权限**： `worldedit.brush.butcher`    
-**描述**： Kills nearby mobs within the specified radius.<br />Flags:<br />  -p also kills pets.<br />  -n also kills NPCs.<br />  -g also kills Golems.<br />  -a also kills animals.<br />  -b also kills ambient mobs.<br />  -t also kills mobs with name tags.<br />  -f compounds all previous flags.<br />  -r also destroys armor stands.<br />  -l currently does nothing.    
+**描述**： 击杀在指定的半径内的怪物。<br />可用的标记：<br />  -p 也击杀宠物<br />  -n 也击杀 NPC<br />  -g 也击杀铁傀儡<br />  -a 也击杀动物。<br />  -b 也击杀中立生物<br />  -t 也击杀带有名字的怪物<br />  -f 相当于这以前所有标记的混合<br />  -r 也击杀盔甲架<br />  -l 目前啥都不能干    
 #### `/brush flatten [radius=5] [file|#clipboard|imgur=null] [rotation=0] [yscale=1.00] [-h]`
 **权限**： `worldedit.brush.height`    
-**描述**： Flatten brush flattens terrain<br /> - The `-r` flag enables random off-axis rotation<br /> - The `-l` flag will work on snow layers<br /> - The `-s` flag disables smoothing    
+**描述**： 平坦笔刷，可以使地形平坦<br /> -  `-r` 标记启用随机坐标旋转<br /> -  `-l` 标记也会在某些雪层中工作<br /> -  `-s` 标记禁用平滑    
 #### `/brush cliff [radius=5] [file|#clipboard|imgur=null] [rotation=0] [yscale=1.00] [-h]`
 **权限**： `worldedit.brush.height`    
-**描述**： This brush flattens terrain and creates cliffs.<br /> - The `-r` flag enables random off-axis rotation<br /> - The `-l` flag will work on snow layers<br /> - The `-s` flag disables smoothing    
+**描述**： 这个笔刷可以平坦地形且创建悬崖。<br /> -  `-r` 标记启用随机坐标旋转<br /> -  `-l` 标记也会在某些雪层中工作<br /> -  `-s` 标记禁用平滑   
 
 ---
 
 ### **/Masks** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Mask命令.java)`|`[`回到顶部`](#总览)`]`
 > (Help for the various masks. [更多信息](https://git.io/v9r4K))    
-Masks determine if a block can be placed
- - Use [brackets] for arguments
- - Use , to OR multiple
- - Use & to AND multiple
-e.g. >[stone,dirt],#light[0][5],$jungle
+蒙版决定了方块能否被放置
+ - 使用 [brackets] 来输入参数
+ - 使用 , 来代表 或 的分割
+ - 使用 & 来代表 和 的分割
+例如： >[stone,dirt],#light[0][5],$jungle
 更多信息: https://git.io/v9r4K    
 
 ---
 
 #### `#offset <dx> <dy> <dz> <mask>`
-**描述**： Offset a mask    
+**描述**： 使蒙版偏移    
 #### `% <chance>`
-**描述**： percentage chance    
+**描述**： 百分比的几率    
 #### `#id `
-**描述**： Restrict to initial id    
+**描述**： 限制初始ID   
 #### `#data `
-**描述**： Restrict to initial data    
+**描述**： 限制初始数据值    
 #### `{ <min> <max>`
-**描述**： Restricts blocks to within a specific radius range of the initial block    
+**描述**： 限制方块与初始方块的距离范围    
 #### `#existing `
-**描述**： If there is a non air block    
+**描述**： 设置为非空气方块    
 #### `$ <biome>`
-**描述**： in a specific biome. For a list of biomes use //biomelist    
+**描述**： 在特殊的生物群系中，要想列出所有的生物群系请使用 //biomelist    
 #### `#surface `
-**描述**： Restrict to surfaces (any solid block touching air)    
+**描述**： 限制为地面（任何接触空气的固体方块    
 #### `! <mask>`
-**描述**： Negate another mask    
+**描述**： 使其他蒙版反向    
 #### `= <expression>`
-**描述**： expression mask    
+**描述**： 表达式蒙版    
 #### `#region `
-**描述**： inside the provided selection    
+**描述**： 在某个提供的选取内部    
 #### `\ <min> <max>`
-**描述**： Restrict to specific terrain angle<br />The -o flag will only overlayExample: /[0d][45d]<br />Explanation: Allows any block where the adjacent block is between 0 and 45 degrees.<br />Example: /[3][20]<br />Explanation: Allows any block where the adjacent block is between 3 and 20 blocks below    
+**描述**： 限制为特殊的地形角度<br /> -o 标记仅仅会覆盖，举个例子： /[0d][45d]<br />作用解释：能够选出任何对角线在0-45度之间的方块<br />示例：/[3][20]<br />作用解释：能够选出任何对角线在3-20度之间的方块    
 #### `#dregion `
-**描述**： inside the player's selection    
+**描述**： 在玩家的选取之中    
 #### `#xaxis `
-**描述**： Restrict to initial x axis    
+**描述**： 限制为特殊的x轴位置   
 #### `#yaxis `
-**描述**： Restrict to initial y axis    
+**描述**： 限制为特殊的y轴位置    
 #### `#opacity <min> <max>`
-**描述**： Restrict to specific opacity levels    
+**描述**： 限制为指定的不透明度等级    
 #### `#light <min> <max>`
-**描述**： Restrict to specific light levels    
+**描述**： 限制为指定的光亮等级    
 #### `#blocklight <min> <max>`
-**描述**： Restrict to specific block light levels    
+**描述**： 限制为指定的方块亮度等级    
 #### `#haslight `
-**描述**： Restricts to blocks with light (sky or emitted)    
+**描述**： 限制为方块是否拥有光照（天空或环境）    
 #### `~ <mask> [min=1] [max=8]`
-**描述**： Adjacent to a specific number of other blocks    
+**描述**： 邻近的其他方块的数量    
 #### `#brightness <min> <max>`
-**描述**： Restrict to specific block brightness    
+**描述**： 限制指定的方块光照等级    
 #### `#nolight `
-**描述**： Restrict to blocks without light (sky or emitted)    
+**描述**： 限制方块需要没有光亮（天空或环境）    
 #### `#skylight <min> <max>`
-**描述**： Restrict to specific sky light levels    
+**描述**： 限制需要指定天空光亮等级    
 #### `#simplex <scale=10> <min=0> <max=100>`
-**描述**： Use simplex noise as the mask    
+**描述**： 使用噪声算法作为蒙版    
 #### `#zaxis `
-**描述**： Restrict to initial z axis    
+**描述**： 限制为特殊的z轴位置    
 #### `> <mask>`
-**描述**： above a specific block    
+**描述**： 在某一指定方块的上面    
 #### `#wall `
-**描述**： Restrict to walls (any block n,e,s,w of air)    
+**描述**： 限制为墙壁（任意方块，东西南北任意一面为空气）    
 #### `| <mask> <min> <max>`
-**描述**： sides with a specific number of other blocks    
+**描述**： 旁边位置拥有指定数量的其他方块    
 #### `#iddata `
-**描述**： Restrict to initial block id and data    
+**描述**： 限制指定的方块ID与数据值    
 #### `< <mask>`
-**描述**： below a specific block    
+**描述**： 在某一指定方块之下    
 #### `#solid `
-**描述**： If there is a solid block    
+**描述**： 如果是固体方块    
 
 ---
 
 ### **/Patterns** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Pattern命令.java)`|`[`回到顶部`](#总览)`]`
-> (Help for the various patterns. [更多信息](https://git.io/vSPmA))    
-Patterns determine what blocks are placed
- - Use [brackets] for arguments
- - Use , to OR multiple
-e.g. #surfacespread[10][#existing],andesite
+> (对于某些模板信息的帮助。 [更多信息](https://git.io/vSPmA))    
+模板决定着放置什么方块
+ - 使用 [brackets] 输入参数
+ - 使用 , 来代表 或 的分割
+举个例子： #surfacespread[10][#existing],andesite
 更多信息: https://git.io/vSPmA    
 
 ---
 
 #### `#offset <dx> <dy> <dz> <pattern>`
-**描述**： Offset a pattern    
+**描述**： 使模板偏移    
 #### `#mask <mask> <pattern-true> <pattern-false>`
-**描述**： Apply a pattern depending on a mask    
+**描述**： 根据蒙版应用模板    
 #### `#id <pattern>`
-**描述**： Only change the block id    
+**描述**： 只改变方块ID    
 #### `#spread <dx> <dy> <dz> <pattern>`
-**描述**： Randomly spread blocks    
+**描述**： 随机扩散方块    
 #### `#buffer <pattern>`
-**描述**： Only place a block once while a pattern is in use<br />Use with a brush when you don't want to apply to the same spot twice    
+**描述**： 只有当模板在使用时才放置方块<br />如果你不想点击某些地方两次时，用它和笔刷搭配    
 #### `#clipboard `
-**描述**： Use the blocks in your clipboard as the pattern    
+**描述**： 使用你剪切板中的方块作为模板    
 #### `#relative <pattern>`
-**描述**： Offset the pattern to where you click    
+**描述**： 将模板偏移到你所点击的位置    
 #### `#data <pattern>`
-**描述**： Only change the block data    
+**描述**： 只会改变方块的数据值    
 #### `#biome <biome>`
-**描述**： Set the biome    
+**描述**： 设置生物群系   
 #### `#existing `
-**描述**： Use the block that is already there    
+**描述**： 使用已经存在的方块    
 #### `= <expression>`
-**描述**： Expression pattern: http://wiki.sk89q.com/wiki/WorldEdit/Expression_syntax    
+**描述**： 表达式模板： http://wiki.sk89q.com/wiki/WorldEdit/Expression_syntax    
 #### `#simplex <scale=10> <pattern>`
-**描述**： Use simplex noise to randomize blocks    
+**描述**： 使用噪声算法来随机放置方块    
 #### `#averagecolor <color> [randomize=true] [max-complexity=100]`
-**描述**： Average between the existing block and a color    
+**描述**： 在已经存在的方块和颜色之间平均化    
 #### `#desaturate [percent=100] [randomize=true] [max-complexity=100]`
-**描述**： Desaturated color of the existing block    
+**描述**： 减小已经存在的方块的颜色的饱和度    
 #### `#darken [randomize=true] [max-complexity=100]`
-**描述**： Darken the existing block    
+**描述**： 使已经存在的方块变暗    
 #### `#fullcopy [schem|folder|url=#copy] [rotate=false] [flip=false]`
-**描述**： Places your full clipboard at each block    
+**描述**： 将你全部的剪切板放置在每个方块上    
 #### `#buffer2d <pattern>`
-**描述**： Only place a block once in a column while a pattern is in use    
+**描述**： 只有在一列中的模板在使用时才会放置方块    
 #### `#lighten [randomize=true] [max-complexity=100]`
-**描述**： Lighten the existing block    
+**描述**： 使已存在的方块变亮    
 #### `#saturate <color> [randomize=true] [max-complexity=100]`
-**描述**： Saturate the existing block with a color    
+**描述**： 增加已经存在的方块的颜色的饱和度    
 #### `#anglecolor [randomize=true] [max-complexity=100]`
-**描述**： A darker block based on the existing terrain angle    
+**描述**： 依靠于地形偏角的较暗的方块    
 #### `#iddatamask <bitmask=15> <pattern>`
-**描述**： Use the pattern's id and the existing blocks data with the provided mask<br /> - Use to replace slabs or where the data values needs to be shifted instead of set    
+**描述**： 使用模板的ID和提供的蒙版的已存在的方块数据<br /> - 用于替换半砖，数据值需要换挡而不是设置    
 #### `#angledata `
-**描述**： Block data based on the existing terrain angle    
+**描述**： 根据已存在的地形偏角的方块数据    
 #### `#!x <pattern>`
-**描述**： The pattern will not be provided the z axis info.<br />Example: #!x[#!z[#~[#l3d[pattern]]]]    
+**描述**： 本模板不会提供z轴的信息。<br />举个例子： #!x[#!z[#~[#l3d[pattern]]]]    
 #### `#!y <pattern>`
-**描述**： The pattern will not be provided the y axis info    
+**描述**： 本模板不会提供y轴的信息    
 #### `#linear <pattern>`
-**描述**： Sequentially set blocks from a list of patterns    
+**描述**： 从列表的模板中循序设置方块    
 #### `#!z <pattern>`
-**描述**： The pattern will not be provided the z axis info    
+**描述**： 本模板不会提供z轴的信息    
 #### `#surfacespread <distance> <pattern>`
-**描述**： Randomly change the position to another block on the surface    
+**描述**： 随机改变地面上一个方块的位置    
 #### `#linear3d <pattern>`
-**描述**： Use the x,y,z coordinate to pick a block from the list    
+**描述**： 使用 x,y,z 坐标选定一个来自列表中的方块    
 #### `#solidspread <dx> <dy> <dz> <pattern>`
-**描述**： Randomly spread solid blocks    
+**描述**： 随机传播固体方块    
 #### `#color <color>`
-**描述**： Use the block closest to a specific color    
+**描述**： 使用接近于指定颜色的方块    
 
 ---
 
 ### **/Transforms** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Transform命令.java)`|`[`回到顶部`](#总览)`]`
 > (Help for the various transforms. [更多信息](https://git.io/v9KHO))    
-Transforms modify how a block is placed
- - Use [brackets] for arguments
- - Use , to OR multiple
- - Use & to AND multiple
+变换式会修改方块怎么被放置
+ - 使用 [brackets] 来输入参数
+ - 使用 , 来代表 或 的分割
+ - 使用 & 来代表 和 的分割
 更多信息: https://git.io/v9KHO    
 
 ---
 
 #### `#offset <dx> <dy> <dz> [transform]`
-**描述**： Offset transform    
+**描述**： 偏移变换式    
 #### `#rotate <rotateX> <rotateY> <rotateZ> [transform]`
-**描述**： All changes will be rotate around the initial position    
+**描述**： 所有的变化都会被绕着指定位置旋转   
 #### `#scale <dx> <dy> <dz> [transform]`
-**描述**： All changes will be scaled    
+**描述**： 所有的变化都会依比例决定    
 #### `#pattern <pattern> [transform]`
-**描述**： Always use a specific pattern    
+**描述**： 总是使用给定的模板    
 #### `#spread <dx> <dy> <dz> [transform]`
-**描述**： Random offset transform    
+**描述**： 随机偏移变换式    
 #### `#linear <transform>`
-**描述**： Sequentially pick from a list of transform    
+**描述**： 从变换式列表中顺序选择变换式    
 #### `#linear3d <transform>`
-**描述**： Use the x,y,z coordinate to pick a transform from the list    
+**描述**： 使用 x,y,z 坐标选定一个来自列表中的变换式   
 
 ---
 
