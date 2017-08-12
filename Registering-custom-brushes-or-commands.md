@@ -1,15 +1,15 @@
-With FAWE you can register your own brushes and commands:
+安装 FAWE 插件之后你可以注册你自己的笔刷和命令：
 ```Java
 /**
- * Create a command with the provided aliases and register all methods of the class as sub commands.<br>
- *  - You should try to register commands during startup
- *  - If no aliases are specified, all methods become root commands
- * @param clazz The class containing all the sub command methods
- * @param aliases The aliases to give the command (or none)
+ * 使用提供的别称创建一条命令以及注册类的所有方法作为子命令。<br>
+ *  - 你应该尝试在安装时注册命令
+ *  - 如果没有指定别称的话，所有的方法都会变成根命令
+ * @param clazz 类中包含了所有的子命令方法
+ * @param aliases 给予本命令的别称（也可以不设置）
  */
 FaweAPI.registerCommands(Object clazz, String... aliases);
 ```
-A snippet from the [`BrushCommands`](https://github.com/boy0001/FastAsyncWorldedit/blob/master/core/src/main/java/com/sk89q/worldedit/command/BrushCommands.java) class which registers the cylinder brush
+来自 [`BrushCommands`](https://github.com/boy0001/FastAsyncWorldedit/blob/master/core/src/main/java/com/sk89q/worldedit/command/BrushCommands.java) 类的片段，注册圆柱体笔刷
 ```Java
 @Command(
         aliases = { "cylinder", "cyl", "c" },
@@ -38,7 +38,7 @@ public void cylinderBrush(Player player, LocalSession session, Pattern fill,
     player.print(BBC.getPrefix() + BBC.BRUSH_SPHERE.f(radius, height));
 }
 ```
-And the cylinder brush:
+圆柱体笔刷：
 ```Java
 public class CylinderBrush implements Brush {
 
