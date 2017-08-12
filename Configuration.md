@@ -56,19 +56,19 @@ FAWE 使用全局队列来真正将所有激活的本地队列的编辑方块放
 
 全局队列的处理顺序是按照编辑的优先级的，所以提交时间较长的编辑会首先放置其中的方块。全局队列中的方块放置在世界中是在服务器的主线程上工作的。
 
-FAWE always places blocks from the Completed local queues first.  AND, the list of completed local queues MUST be empty before blocks are placed from incomplete local queues.  
+FAWE 总是会放置在本地队列中完成的方块。同时，在放置未完成的本地队列中的方块之前，完成的本地队列的列表必须是空的。
 
-The global queue links to local queues for edits in progress.  (Internally this is implemented as two queues – one for the local queues that are completed, the other for local queues that are incomplete.)  
+全局队列和本地队列连接起来以后编辑正在开发中。（在代码内部这是作为两个队列而执行的，——一个是完成的本地队列，另一个是未完成的）
 
-### Efficiency Improvements
+### 效率改善
 
-FAWE also tries to improve efficiency by placing blocks from Incomplete queues when there are no completed queues ready.
+FAWE 也尝试通过“在没有完成的本地队列时，放置未完成的本地队列中的方块”的方式来改善插件的效率。
 
 * **target–size**  
 
-FAWE uses **target–size** to regulate placing blocks from incomplete queues and also to ensure that there is a reasonable likelihood that the blocks to be placed are stable and not likely to be changed again.  
+FAWE 使用 **target–size** 来控制放置未完成队列中的方块数目，同时确保拥有放置的方块稳定不会再次改变的可能。
 
-Some commands such as //smooth and //deform may not smooth or deform properly if they are dispatched while the command is still processing (though these usually don’t modify anywhere near 64 chunks).  The blocks changed depend on the position of other blocks in the world, and related blocks may be changed multiple times.  In this case, the likelihood that any particular block will be re–modified falls off after around 64 chunks worth of blocks have been queued.  This is not an issue with simple operations like //copy and //set, since those blocks are not changed multiple times.  
+一些例如 //smooth 和 //deform 的命令在may not smooth or deform properly if they are dispatched while the command is still processing (though these usually don’t modify anywhere near 64 chunks).  The blocks changed depend on the position of other blocks in the world, and related blocks may be changed multiple times.  In this case, the likelihood that any particular block will be re–modified falls off after around 64 chunks worth of blocks have been queued.  This is not an issue with simple operations like //copy and //set, since those blocks are not changed multiple times.  
 
 The global queue will start processing available blocks from still in–process edits if there are no completed local queues waiting to be placed AND there are target–size or more in–process edit chunks queued.  
 
