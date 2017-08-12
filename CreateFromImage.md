@@ -1,23 +1,25 @@
-## Overview
-The CreateFromImage command is used to generate terrain from large heightmaps. Heightmaps can be generated using WorldMachine or found online. 
+## 总览
+从图片中创建 命令可以用于从大型的高度图中生成地形。
 
-Example: 
+高度图可以使用 WorldMachine 生成，或在网上找到。
+
+示例：
 [![CFI TEST](https://i.imgur.com/qUjm3hv.jpg)](https://i.imgur.com/qUjm3hv.jpg)
-Videos: 
+视频：
  - https://www.youtube.com/watch?v=pPR-w6cRNTc
  - https://www.youtube.com/watch?v=cJZk1GTig7A
 
-Dependencies:
- - PlotSquared (dev build) with `enabled-components.worlds` set to true
- - Put any jars with textures you want (e.g. your `.minecraft/versions/<version>/<version>.jar`) in `FastAsyncWorldEdit/textures`
+前置插件：
+ - PlotSquared （dev 构建版本）配置文件中 `enabled-components.worlds` 项设置为 true
+ - 将任何带有你想要的材质的 jar 文件(例如你的 Minecraft 核心文件： `.minecraft/versions/<version>/<version>.jar`)放入  `FastAsyncWorldEdit/textures` 之中
 
-## Command Syntax     
- - `<arg>` - A required parameter     
- - `[arg]` - An optional parameter     
- - `<arg1|arg2>` - Multiple parameters options     
- - `<arg=value>` - Default or suggested value     
+## 命令用法     
+ - `<arg>` - 一个必需参数     
+ - `[arg]` - 一个可选参数     
+ - `<arg1|arg2>` - 提供的多选一选项     
+ - `<arg=value>` - 默认或建议你使用的值     
 
-## Starting
+## 开始
 To begin you need to either specify a heightmap to use (imgur link), or the dimensions you want.
  - Using a heightmap: `/2 cfi <url>`
  - Using a fixed size: `/2 cfi <width> <length>`
