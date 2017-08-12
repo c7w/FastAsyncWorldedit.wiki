@@ -68,17 +68,29 @@ FAWE 也尝试通过“在没有完成的本地队列时，放置未完成的本
 
 FAWE 使用 **target–size** 来控制放置未完成队列中的方块数目，同时确保拥有放置的方块稳定不会再次改变的可能。
 
-一些例如 //smooth 和 //deform 的命令在may not smooth or deform properly if they are dispatched while the command is still processing (though these usually don’t modify anywhere near 64 chunks).  The blocks changed depend on the position of other blocks in the world, and related blocks may be changed multiple times.  In this case, the likelihood that any particular block will be re–modified falls off after around 64 chunks worth of blocks have been queued.  This is not an issue with simple operations like //copy and //set, since those blocks are not changed multiple times.  
+一些例如 //smooth 和 //deform 的命令，如果它们在命令仍然在处理中分配方块的话结果可能不会按照你想象的那样平滑或变形（虽然这些通常不会修改周围64个区块内的东西）。
 
-The global queue will start processing available blocks from still in–process edits if there are no completed local queues waiting to be placed AND there are target–size or more in–process edit chunks queued.  
+这些方块的改变会依照世界上其他方块的位置，并且一些方块可能要多次改变。
 
-This setting ensures that blocks from commands like //smooth and //deform are stable, and it also contributes to making sure that the global queue keeps placing available blocks rather than staying idle.   
+在这种情况下，在64个区块进入队列之后任何单个方块都会被不会被重新修改了。
 
-The default **target–size** value is 64.  
+但是对于简单的操作来说不会有这种问题，例如 //copy 和 //set，因为这些方块不会进行多次的改变。
 
-Without **target–size**, running a huge edit with  /fastmode would normally cause the incomplete queue to fill up faster than the **max–wait–ms** setting could empty it.  
+如果没有完成的本地队列等候放置方块，且target–size已设置更多在处理中的编辑区块进入队列的话，全局队列会直接开始处理仍然在处理中的可放置的方块。
 
-Reducing **target–size** may reduce performance for operations like //smooth and //deform, since time may be wasted re–changing blocks that have already been placed.  Also, since these commands depend on the position of other blocks, if the **target–size** is not large enough and blocks from incomplete queues are placed but may be changed later, the final result of blocks placed might be different than if the processing completed before any changes are placed.  This would result in the commands not performing properly.   So having a large enough **target–size** will avoid this problem.  
+这项设置能够确保像 //smooth 和 //deform 这样的命令稳定，同时它也能确保全局队列保持放置可用的方块，而不是闲置。
+
+默认的 **target–size** 的值是64.
+
+如果不设置 **target–size** 的话，使用 /fastmode 运行巨大的编辑会导致未完成的队列的填充速度比 **max–wait–ms** 设置的清空速度更快。
+
+减少 **target–size** 可能会削弱像 //smooth 和 //deform 这样的命令的表现情况，因为花费在重新改变方块上的时间没了，方块已经放置了。
+
+同时，也因为这些命令会依赖于其他方块的位置，如果 **target–size** 设置不够大的话，来自未完成队列中的方块会首先放置，但会晚些再改变，方块放置的最终结果和先处理完成再改变的最终结果会有所不同。
+
+这会导致命令的表现不正确。
+
+所以请将 **target–size** 选项的值设定的足够大来避免这个问题。
 
 Increasing **target–size** is probably not helpful since most related changes occur in less than 64 chunks processing time.  ALSO if set very large, it would reduce FAWE’s ability to recover from very large edits that would potentially run the server out of memory.  
 
