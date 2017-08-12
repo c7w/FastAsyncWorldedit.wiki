@@ -1,54 +1,54 @@
-## Performance tips when using the FAWE API:
+## 使用 FAWE API 的一些性能提示：
 
-### 1. Use the EditSessionBuilder and don't enable what you won't need.
-[See here.](https://github.com/boy0001/FastAsyncWorldedit/wiki/WorldEdit-EditSession)
+### 1. 使用 EditSessionBuilder ，同时请不要启用你用不到的东西。
+[查看这里。](https://github.com/boy0001/FastAsyncWorldedit/wiki/WorldEdit-EditSession)
 
-### 2. Use the in built iterators whenever possible:
+### 2. 在可能时使用内置的迭代器：
 ```Java
-// Naive approach:
+// 幼稚的做法：
 for (Vector pt : region) {
     BaseBlock block = editSession.getBlock(pt);
-	// Do something
+	// 做些什么
 }
-// Good approach:
-// - Performs chunk preloading
+// 不错的做法：
+// - 执行区块预读取
 for (Vector pt : new FastIterator(region, editSession)) {
     BaseBlock block = editSession.getBlock(pt);
-	// Do something
+	// 做些什么
 }
 ```
-The following classes will perform chunk preloading:
+下列的类会执行区块预读取：
  - FastIterator
  - Fast2DIterator
  - FastChunkIterator
  - BreadFirstSearch
  - RegionVisitor
 
-### 3. Use existing functions/operations instead of setting single blocks:
+### 3. 使用已存在的功能或操作而不是设置单个方块：
 ```Java
-// Naive approach: single block changes
+// 幼稚的做法：单个方块改变
 for (int x = 0; x <= 100; x++) {
     for (int z = 0; z <= 100; z++) {
         editSession.setBlock(x, 64, z, block);   
     }
 }
-// Good approach: 
-//  - Does chunk preloading
-//  - Performs on entire chunks rather than single blocks
-//  - Does stuff in parallel
+// 不错的做法： 
+//  - 执行区块预读取
+//  - 执行整个区块而不是单个方块
+//  - 并行处理一些东西
 Region region = new CuboidRegion(new Vector(0, 64, 0), new Vector(100, 64, 100));
 editSession.setBlocks(region, block);
 ```
 
-### 4. Use the Sets/Collections that come with FAWE
+### 4. 使用 FAWE 带来的 Sets 与 Collections 
 ```Java
-// Niave approach: Storing individual positions
-Set<Vector> positions = new HashSet<>(); // Then store some block positions here
+// 幼稚的做法：储存单个位置
+Set<Vector> positions = new HashSet<>(); // 然后在这里储存一些方块的位置
 
-// Good approach:
-// - Faster and currently uses up to 800x less memory
+// 不错的做法：
+// - 更快速，仅仅占用八百分之一的内存
 positions = new BlockVectorSet(); 
 ```
 
-### 5. Avoid calling a lot of the non block/biome related methods of AsyncWorld/Actor class:
-FAWE has not optimized these at all to be used async. Consider using the [TaskBuilder](https://github.com/boy0001/FastAsyncWorldedit/wiki/TaskBuilder) to break it up on the main thread instead.
+### 5. 避免调用 AsyncWorld 或 Actor 类中一些与非方块或生物群系相关联的方法：
+FAWE 还没有将这些进行异步优化。尝试使用 [TaskBuilder](https://github.com/boy0001/FastAsyncWorldedit/wiki/TaskBuilder) 来将它在主线程上分解。
