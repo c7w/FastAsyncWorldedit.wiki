@@ -34,9 +34,13 @@ FAWE 也能够配置将撤销（历史）方块储存在硬盘之上，这可以
 
 ### 本地队列
 
-FAWE runs each Edit command in a separate asynchronous thread from the main server thread, and queues blocks processed by the edit to a per player local queue.  
+FAWE 会将每个编辑命令放在分割的异步线程之中，而不是服务器主线程，队列中的方块由每个玩家的本地队列来处理。
 
-Inside the queue, the blocks are ordered by chunks, which enables FAWE to use more efficient chunk optimized algorithms to finally place (dispatch) the blocks into the world.   For example, WorldEdit used by itself, performs lighting and physics, and sends packets, for each block being changed.  FAWE on the other hand, using its queue of blocks grouped by chunks, can use more efficient chunk algorithms to place the blocks in the world.  
+在队列中，方块按照区域来排序，这能够让 FAWE 使用更高效的优化算法，最终将方块放置（分配）进世界之中。
+
+举个例子，WorldEdit会使用插件本体来执行光照和物理效果，然后发包，每个方块都会改变。
+
+但是另一方面，FAWE将它队列中的方块按照区块分开检测，使用更高效的优化算法，将方块放置进世界中。 
 
 Local queues begin in the incomplete state when an edit starts.   When simple //set or //copy type commands queue blocks, the blocks are ready to be placed.  When other commands (e.g. //smooth and //deform) edit blocks, the blocks changed depend on the position of other blocks in the world, and related blocks may be changed multiple times.  (Typically all localized changes are complete within 64 chunks worth of block changes.)  
 
