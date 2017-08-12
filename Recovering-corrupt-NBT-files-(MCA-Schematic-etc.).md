@@ -1,8 +1,10 @@
-#### Note: Please contact me (ticket, IRC etc.) if you need help recovering files.
+#### 注意：如果你需要帮助恢复文件的话请联系我（ticket，IRC等等）
 
-If a file in NBT format is partially corrupt, some data can often be recovered. So long as the compression header is intact (if it's a compressed file) and a tag's name is still intact. For GZIP, the compression trailer does not need to be present. 
+如果一个NBT格式的文件部分损坏的话，还是能恢复部分数据的——只要压缩文件的开头还是完整的（如果它是压缩文件），且NBT TAG的名字还是完整的。
 
-Included in FAWE is the [CorruptSchematicReader](https://github.com/boy0001/FastAsyncWorldedit/blob/master/core/src/main/java/com/boydti/fawe/jnbt/CorruptSchematicStreamer.java) for recovering corrupt schematic, however the method can be adapted for MCA files or other NBT based formats.
+对于 GZIP 而言，不需要出现压缩格式。
+
+[CorruptSchematicReader](https://github.com/boy0001/FastAsyncWorldedit/blob/master/core/src/main/java/com/boydti/fawe/jnbt/CorruptSchematicStreamer.java) 已经包括在 FAWE 插件中了，它可以恢复错误的schematic文件，但是它所使用的方法对于格式相似的MCA文件和其他以NBT为基础格式的文件也同样适用。
 
 Here is a snippet where it matches the `Width` tag and sets the width variable. 
 ```Java
