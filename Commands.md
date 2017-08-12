@@ -51,7 +51,7 @@
 | /plot createfromimage | plots.createfromimage | | 从一张高度图图片开始世界生成： [更多信息](https://github.com/c7w/FastAsyncWorldedit/wiki/CreateFromImage) |
 
 ---
-### **World Edit 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/WorldEdit命令.java)`|`[`回到顶部`](#总览)`]`
+### **World Edit 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/WorldEditCommand.java)`|`[`回到顶部`](#总览)`]`
 > （更新，信息，调试与帮助命令）    
 
 ---
@@ -80,7 +80,7 @@
 
 ---
 
-### **Utility 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Utility命令.java)`|`[`回到顶部`](#总览)`]`
+### **Utility 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Utilitycommand.java)`|`[`回到顶部`](#总览)`]`
 > (一些功能命令： [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Utilities))    
 
 ---
@@ -140,7 +140,7 @@
 
 ---
 
-### **Region 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Region命令.java)`|`[`回到顶部`](#总览)`]`
+### **Region 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Regioncommand.java)`|`[`回到顶部`](#总览)`]`
 > (一些对区域起作用的命令： [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Region_operations))    
 
 ---
@@ -229,7 +229,7 @@
 
 ---
 
-### **Selection 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Selection命令.java)`|`[`回到顶部`](#总览)`]`
+### **Selection 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Selectioncommand.java)`|`[`回到顶部`](#总览)`]`
 > (改变你选区的点，选取模式或是查看关于你的选区的信息： [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Selection))    
 
 ---
@@ -284,7 +284,7 @@
 
 ---
 
-### **History 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/History命令.java)`|`[`回到顶部`](#总览)`]`
+### **History 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Historycommand.java)`|`[`回到顶部`](#总览)`]`
 > (能够撤销操作，反撤销操作，清除历史的相关命令： [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Features#History))    
 
 ---
@@ -304,7 +304,7 @@
 
 ---
 
-### **Schematic 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Schematic命令.java)`|`[`回到顶部`](#总览)`]`
+### **Schematic 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Schematiccommand.java)`|`[`回到顶部`](#总览)`]`
 > (跟 schematic 文件有关的命令)    
 
 ---
@@ -333,7 +333,7 @@
 
 ---
 
-### **Clipboard 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Clipboard命令.java)`|`[`回到顶部`](#总览)`]`
+### **Clipboard 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Clipboardcommand.java)`|`[`回到顶部`](#总览)`]`
 > (跟复制和粘贴方块有关的命令： [更多信息](https://goo.gl/z2ScQR))    
 
 ---
@@ -374,7 +374,7 @@
 
 ---
 
-### **Generation 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Generation命令.java)`|`[`回到顶部`](#总览)`]`
+### **Generation 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Generationcommand.java)`|`[`回到顶部`](#总览)`]`
 > (创建结构或特性： [更多信息](https://goo.gl/KuLFRW))    
 
 ---
@@ -424,7 +424,7 @@
 
 ---
 
-### **Biome 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Biome命令.java)`|`[`回到顶部`](#总览)`]`
+### **Biome 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Biomecommand.java)`|`[`回到顶部`](#总览)`]`
 > (改变，列出或检查生物群系)    
 
 ---
@@ -441,7 +441,7 @@
 
 ---
 
-### **Anvil 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/boydti/fawe/command/Anvil命令.java)`|`[`回到顶部`](#总览)`]`
+### **Anvil 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/boydti/fawe/command/Anvilcommand.java)`|`[`回到顶部`](#总览)`]`
 > (Manipulate billions of blocks: [更多信息](https://github.com/c7w/FastAsyncWorldedit/wiki/Anvil-API))    
 
 ---
@@ -494,7 +494,7 @@
 
 ---
 
-### **Super Pickaxe 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/SuperPickaxe命令.java)`|`[`回到顶部`](#总览)`]`
+### **Super Pickaxe 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/SuperPickaxecommand.java)`|`[`回到顶部`](#总览)`]`
 > (超级镐子相关命令： [更多信息](https://goo.gl/aBtGHo))    
 
 ---
@@ -511,7 +511,7 @@
 
 ---
 
-### **Navigation 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Navigation命令.java)`|`[`回到顶部`](#总览)`]`
+### **Navigation 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Navigationcommand.java)`|`[`回到顶部`](#总览)`]`
 > (关于玩家在地面上移动的相关命令： [更多信息](https://goo.gl/uQTUiT))    
 
 ---
@@ -540,7 +540,7 @@
 
 ---
 
-### **Snapshot 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Snapshot命令.java)`|`[`回到顶部`](#总览)`]`
+### **Snapshot 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Snapshotcommand.java)`|`[`回到顶部`](#总览)`]`
 > (列出，读取快照以及查看跟快照有关的信息)    
 
 ---
@@ -563,7 +563,7 @@
 
 ---
 
-### **Snapshot Util 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/SnapshotUtil命令.java)`|`[`回到顶部`](#总览)`]`
+### **Snapshot Util 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/SnapshotUtilcommand.java)`|`[`回到顶部`](#总览)`]`
 > ([更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Snapshots))    
 
 ---
@@ -574,7 +574,7 @@
 
 ---
 
-### **Scripting 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Scripting命令.java)`|`[`回到顶部`](#总览)`]`
+### **Scripting 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Scriptingcommand.java)`|`[`回到顶部`](#总览)`]`
 > (执行 CraftScript 脚本 [更多信息](https://goo.gl/dHDxLG))    
 
 ---
@@ -588,7 +588,7 @@
 
 ---
 
-### **Chunk 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Chunk命令.java)`|`[`回到顶部`](#总览)`]`
+### **Chunk 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Chunkcommand.java)`|`[`回到顶部`](#总览)`]`
 > ([旧版] 检索区块： [更多信息](http://wiki.sk89q.com/wiki/WorldEdit/Chunk_tools))    
 
 ---
@@ -605,7 +605,7 @@
 
 ---
 
-### **Options 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Options命令.java)`|`[`回到顶部`](#总览)`]`
+### **Options 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Optionscommand.java)`|`[`回到顶部`](#总览)`]`
 > (玩家切换设置和物品信息)    
 
 ---
@@ -631,7 +631,7 @@
 
 ---
 
-### **Brush Options 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/BrushOptions命令.java)`|`[`回到顶部`](#总览)`]`
+### **Brush Options 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/BrushOptionscommand.java)`|`[`回到顶部`](#总览)`]`
 > (工具命令)    
 
 ---
@@ -689,7 +689,7 @@
 
 ---
 
-### **Tool 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Tool命令.java)`|`[`回到顶部`](#总览)`]`
+### **Tool 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Toolcommand.java)`|`[`回到顶部`](#总览)`]`
 > (将某些功能绑定到持有的物品之上： [更多信息](https://goo.gl/xPnPxj))    
 
 ---
@@ -724,7 +724,7 @@
 
 ---
 
-### **Brush 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Brush命令.java)`|`[`回到顶部`](#总览)`]`
+### **Brush 命令** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Brushcommand.java)`|`[`回到顶部`](#总览)`]`
 > (从远程建筑与涂画的工具。 [更多信息](https://git.io/vSPYf))    
 
 ---
@@ -816,7 +816,7 @@
 
 ---
 
-### **/Masks** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Mask命令.java)`|`[`回到顶部`](#总览)`]`
+### **/Masks** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Maskcommand.java)`|`[`回到顶部`](#总览)`]`
 > (Help for the various masks. [更多信息](https://git.io/v9r4K))    
 蒙版决定了方块能否被放置
  - 使用 [brackets] 来输入参数
@@ -892,7 +892,7 @@
 
 ---
 
-### **/Patterns** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Pattern命令.java)`|`[`回到顶部`](#总览)`]`
+### **/Patterns** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Patterncommand.java)`|`[`回到顶部`](#总览)`]`
 > (对于某些模板信息的帮助。 [更多信息](https://git.io/vSPmA))    
 模板决定着放置什么方块
  - 使用 [brackets] 输入参数
@@ -965,7 +965,7 @@
 
 ---
 
-### **/Transforms** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Transform命令.java)`|`[`回到顶部`](#总览)`]`
+### **/Transforms** `[`[`编辑`](https://github.com/c7w/FastAsyncWorldedit/edit/master/core/src/main/java/com/sk89q/worldedit/command/Transformcommand.java)`|`[`回到顶部`](#总览)`]`
 > (Help for the various transforms. [更多信息](https://git.io/v9KHO))    
 变换式会修改方块怎么被放置
  - 使用 [brackets] 来输入参数
