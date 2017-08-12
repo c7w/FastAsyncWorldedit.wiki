@@ -92,21 +92,27 @@ FAWE 使用 **target–size** 来控制放置未完成队列中的方块数目�
 
 所以请将 **target–size** 选项的值设定的足够大来避免这个问题。
 
-Increasing **target–size** is probably not helpful since most related changes occur in less than 64 chunks processing time.  ALSO if set very large, it would reduce FAWE’s ability to recover from very large edits that would potentially run the server out of memory.  
+增加 **target–size** 的值可能不是很有帮助，因为大多数相关联的变更都是在64个区块的处理时间内完成的。
+
+同时如果将它设置的很大的话，就会减少 FAWE 能够阻止大型编辑使服务器内存溢出的能力。 
 
 * **max–wait–ms**  
 
-FAWE is most efficient when placing blocks from edits that have finished processing.  However, waiting till completion wastes time and fills memory, therefore, this setting is used to try to keep dispatching blocks from the global queue rather than letting it sit idle while edits haven’t finished but blocks are available to place.  
+FAWE 对于放置已经完成处理的编辑的方块是非常高效的。
 
-The global queue will start placing blocks from still-processing edits if there are no blocks from completed local queues waiting to be placed AND the global queue remains idle for **max–wait–ms** milliseconds or more.  
+但是，等待完成既耗费时间，也占用内存，因此，本设置就是用来尝试将全局队列中的方块分配，而不是让它在编辑还没有完成，但有能放置的方块时闲置的。
 
-The **max–wait–ms** setting also serves as a time–out for chunk load problems.  Chunks normally load in much less than a second, so the default **max–wait–ms** value of 1000 ms avoids having edits freeze on chunk load errors.  
+全局队列会在没有完成的本地队列，且全局队列空闲时间比 **max–wait–ms** 所设置的时间长（单位为毫秒）时开始放置仍然在处理中的方块。
 
-Increase it if chunks fail to load in time.  
+**max–wait–ms** 设置也能解决区块读取连接超时的问题。区块通常的读取速度都是小于一秒的，所以默认的 **max–wait–ms** 的值是 1000，用于避免编辑冻结或是区块读取错误。
 
-## Default Configuration File  
+如果区块没有及时加载的话请增加这个数值。
 
-The default configuration file is shown below.  Note that the initial config file is created without the comments.  
+## 默认配置文件  
+
+默认的配置文件展示在了下面。
+
+请注意服务器生成的配置文件是不带注释的。
 
 ```YML
 # These first 6 aren't configurable
