@@ -12,7 +12,7 @@
  - `<arg1|arg2>` - 提供的多选一选项     
  - `<arg=value>` - 默认或建议你使用的值     
  - `-a` - 一条命令的标记，如 `//<command> -a [命令的标记的值]`
-## 也见
+## 也请看看
  - [Masks](https://github.com/c7w/FastAsyncWorldedit/wiki/WorldEdit---FAWE-mask-list)
  - [Patterns](https://github.com/c7w/FastAsyncWorldedit/wiki/WorldEdit-and-FAWE-patterns)
  - [Transforms](https://github.com/c7w/FastAsyncWorldedit/wiki/Transforms)
@@ -222,7 +222,7 @@
 **描述**： 在区域内生成植物群
 #### `//deform <expression> [-r] [-o]`
 **权限**： `worldedit.region.deform`    
-**描述**： 使用给定的表达式使区域变形<br />表达式对每个方块都会执行，它可以<br />将方块的x，y，z修改到新方块的位置<br />来实现。也见 tinyurl.com/wesyntax。    
+**描述**： 使用给定的表达式使区域变形<br />表达式对每个方块都会执行，它可以<br />将方块的x，y，z修改到新方块的位置<br />来实现。也请看看 tinyurl.com/wesyntax。    
 #### `//regen [biome] [seed]`
 **权限**： `worldedit.regen`    
 **描述**： 重新生成当前选区中的内容。<br />这条命令也有可能影响选区外的东西，<br />如果它们在相同区块中的话。
