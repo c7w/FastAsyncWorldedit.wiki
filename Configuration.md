@@ -42,13 +42,19 @@ FAWE 会将每个编辑命令放在分割的异步线程之中，而不是服务
 
 但是另一方面，FAWE将它队列中的方块按照区块分开检测，使用更高效的优化算法，将方块放置进世界中。 
 
-Local queues begin in the incomplete state when an edit starts.   When simple //set or //copy type commands queue blocks, the blocks are ready to be placed.  When other commands (e.g. //smooth and //deform) edit blocks, the blocks changed depend on the position of other blocks in the world, and related blocks may be changed multiple times.  (Typically all localized changes are complete within 64 chunks worth of block changes.)  
+在编辑开始时，本地队列进入未完成阶段。
 
-When the edit has completely finished, the local queue changes to the Complete state.  
+当需要处理的队列方块为简单的 //set 或者是 //copy 这种类型的命令时，方块已经直接准备好放置了。
 
-### Global Queues
+当使用其他命令（例如 //smooth 和 //deform）来编辑方块时，变化的方块会根据世界上的其他方块的位置决定，并且相关联的方块可能要改变好几次。（代表性地，所有本地更改都会在64个值得方块变化的区块之中完成） 
 
-FAWE uses a global queue to actually place blocks from all active local queue edits.  The global queue prioritizes on insertion order, so older local queues have their blocks placed first.  Blocks on the global queue are placed in the world on the main server thread.  
+当编辑完全完成之后，本地队列变化成完成状态。
+
+### 全局队列
+
+FAWE 使用全局队列来真正将所有激活的本地队列的编辑方块放置。
+
+全局队列的处理顺序是按照编辑的优先级的，所以提交时间较长的编辑会首先放置其中的方块。全局队列中的方块放置在世界中是在服务器的主线程上工作的。
 
 FAWE always places blocks from the Completed local queues first.  AND, the list of completed local queues MUST be empty before blocks are placed from incomplete local queues.  
 
