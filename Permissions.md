@@ -12,12 +12,12 @@
  - `worldedit.navigation.jumpto.tool` （能够使用 jumpto 魔杖的权限）
  - `worldedit.navigation.thru.tool` （能够使用 thru 魔杖的权限）
 
-### Region permissions:
->FAWE by default is restricted to regions, this is useful for servers wanting to give ordinary players access to WorldEdit.  To enable region restrictions, set config setting `region-restrictions` true, and give players the appropriate region permission.  If you want an admin to be able to WorldEdit anywhere using `//wea` command, give them the `fawe.admin` permission.
+### 区域权限：
+>FAWE 模式是被区域所限制的，这对于想给予普通玩家 WorldEdit 权限的服务器来说是很有用的。要想起用区域限制，将配置文件中的 `region-restrictions` 设置设置为 true，然后给予玩家对应的区域权限。如果你想让管理员在任何地方都可以使用 WorldEdit 的话，请使用  `//wea` 命令，给予他们 `fawe.admin` 权限。
 
  - `fawe.factions`
  - `fawe.plotsquared`
- - `fawe.plotsquared.member` - Allows members (`/plot add`) to WorldEdit
+ - `fawe.plotsquared.member` - 允许地皮的成员（`/plot add`）使用 WorldEdit 
  - `fawe.griefprevention`
  - `fawe.plotme`
  - `fawe.preciousstones`
@@ -27,6 +27,6 @@
  - `fawe.worldguard`
  - `fawe.worldguard.member`
 
-### Extended WorldEdit permissions:
- - `worldedit.schematic.load.other` (allow loading of schematics in the main schematics folder via ../ when per-player-schematics are enabled)
- - `worldedit.schematic.save.other` (allow asving of schematics in the main schematics folder via ../ when per-player-schematics are enabled)
+### 延展的 WorldEdit 命令：
+ - `worldedit.schematic.load.other` （在每个玩家的schematic储存文件分离时，允许玩家读取主schematic文件夹下的所有文件）
+ - `worldedit.schematic.save.other` （在每个玩家的schematic储存文件分离时，允许玩家储存文件到主schematic文件夹下）
