@@ -54,38 +54,38 @@
 注意：使用生物群系染色不会改变方块：
  - 如果你将方块更改为除了草方块之外的别的方块你就什么都看不到了。
 ##### `/2 cfi blockBiomeColor <image-url>`
- - Color the terrain using blocks and biomes.
+ - 使用方块和生物群系来为地形染色。
 ##### `/2 cfi biome [url|mask] <biome> [white=false]`
-Set the biome in specific parts of the map. 
- - If an image is used, the biome will have a chance to be set based on how white the pixel is (white #FFF = 100% chance)
- - The whiteonly parameter determines if only white values on the image are set
- - If a mask is used, the biome will be set anywhere the mask applies
-### Height settings
+设置地图某些部分的生物群系。 
+ - 如果使用图片了的话，生物群系有几率被设置，取决于像素点的色彩中白的程度（白色 #FFF = 100% 的几率）
+ - 是否仅为白色参数决定着是否仅设置图片上的白色值
+ - 如果使用了蒙版的话，生物群系在任何蒙版应用的地方都会被设置
+### 高度设置
 #### `/2 cfi height <url|height>`
- - Set the terrain height either based on an image heightmap, or a numeric value.
+ - 设置地形的高度，取决于高度图图片或数值。
 #### `/2 cfi waterHeight <height=0>`
- - Change the level water is generated at. 
- - By default water is disabled (with a value of 0)
+ - 改变水平面的生成高度。 
+ - 默认水平面是禁用的（即值为0）
 #### `/2 cfi waterId <number-id>`
- - Use another block id instead of water. e.g Maybe you want to use lava.
-### Material settings
+ - 使用另外一种方块来代替水方块，例如你可能想使用岩浆。
+### 杂项设定
 #### `/2 cfi overlay [url|mask] <pattern> [white=false]`
- - Change the block to use as the overlay (default: none)
+ - 改变作为覆盖层的方块（默认：none）
 #### `/2 cfi main [url|mask] <pattern> [white=false]`
- - Change the block to use as filling (default: stone)
+ - 改变作为填充层的方块（默认：stone）
 #### `/2 cfi floor [url|mask] <pattern> [white=false]`
- - Change the block to use as the floor (default: grass)
+ - 改变作为顶层的方块（默认：grass）
 #### `/2 cfi column [url|mask] <pattern> [white=false]`
- - Change the floor and main block.
-### Populators
+ - 改变顶层和主方块。
+### 其他选项
 #### `/2 cfi caves`
- - Generate caves
+ - 生成洞穴
 #### `/2 cfi ore[s]`
 ##### `/2 cfi addores`
- - Add the default minecraft ores.
+ - 增加默认的 Minecraft 原版矿石。
 ##### `/2 cfi ore <mask> <pattern> <size> <frequency> <rarity> <min-Y> <max-Y>`
- - Use a specific pattern and settings to generate ore.
+ - 使用给定的模板和设置来生成矿石。
 #### `/2 cfi schem  [url] <mask> <file|folder|url> <rarity> <distance> <rotate>`
- - Populate a schematic on the terrain. 
- - Change the mask (e.g. angle mask) to only place the schematic in specific locations. 
- - The rarity is a value between 0 and 100.
+ - 在地形上使用schematic文件。 
+ - 改变蒙版（例如：角蒙版）来仅在某些特殊的位置放置schematic文件中的内容。
+ - 稀有程度是一个在 0 到 100 之间的值。
