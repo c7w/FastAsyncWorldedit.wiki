@@ -1,26 +1,26 @@
-# Transforms
-A transformation can be applied to a brush or globally to modify where and how blocks are changed.
+# 变换式
+变换式能够应用在笔刷上或在全局中，它可以修改方块变化的位置和方式。
 
-See also: http://wiki.sk89q.com/wiki/WorldEdit/Region_operations#Deforming_regions
-
-----
-
-### Syntax
-#### Multiple transforms
-Use a comma (`,`) to randomly use a transform from a list e.g. `#offset[0][1][0],#pattern[wood]` (offset the block one up, OR change it to wood)
-
-Use an ampersand (`&`) to use multiple transforms for each block e.g. `#offset[0][1][0]&#pattern[wood]` (offset the block one up AND change it to wood)
-#### Arguments
-Transform arguments should be inside square brackets e.g. `#offset[0][1][0]`
+又见： http://wiki.sk89q.com/wiki/WorldEdit/Region_operations#Deforming_regions
 
 ----
 
-### Setting a transform
+### 用法
+#### 多个变换式
+使用半角逗号 (`,`) 来随机从列表中使用一个变换式，例如： `#offset[0][1][0],#pattern[wood]` (将方块向上偏移一个位置，或是将它变成木头)
+
+使用这个符号 (`&`) 来为一个方块使用多个变换式，例如： `#offset[0][1][0]&#pattern[wood]` (将方块向上偏移一个位置，且将它变成木头)
+#### 参数
+变换式的参数应该写在方括号之中，例如： `#offset[0][1][0]`
+
+----
+
+### 设置变换式
 #### `//gtransform [transforms...]`
-Perm: `worldedit.global-transform`    
-Desc: Set the global mask
+权限： `worldedit.global-transform`    
+描述： 设置全局变换式
 #### `//transform [transform...]`
-Perm: `worldedit.brush.options.transform`    
-Desc: Set the brush mask (separate multiple masks by spaces ` ` or colons `:`)
+权限： `worldedit.brush.options.transform`    
+描述： 设置笔刷的变换式（将多个变换式用空格 ` ` 或者半角冒号 `:` 分割）
 
-### [`>> See here for a list of transforms...`](https://github.com/boy0001/FastAsyncWorldedit/wiki/Commands#transform-commands-)
+### [`>> 点这里查看变换式的列表……`](https://github.com/c7w/FastAsyncWorldedit/wiki/Commands#transform-commands-)
