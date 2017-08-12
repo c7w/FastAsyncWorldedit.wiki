@@ -6,7 +6,8 @@
 
 [CorruptSchematicReader](https://github.com/boy0001/FastAsyncWorldedit/blob/master/core/src/main/java/com/boydti/fawe/jnbt/CorruptSchematicStreamer.java) 已经包括在 FAWE 插件中了，它可以恢复错误的schematic文件，但是它所使用的方法对于格式相似的MCA文件和其他以NBT为基础格式的文件也同样适用。
 
-Here is a snippet where it matches the `Width` tag and sets the width variable. 
+这是一段匹配 `Width` 标签且能够设置 width 变量的值的片段。
+
 ```Java
 match("Width", new CorruptSchematicStreamer.CorruptReader() {
     @Override
@@ -15,5 +16,6 @@ match("Width", new CorruptSchematicStreamer.CorruptReader() {
     }
 });
 ```
-There's also a method where it tries to guess the schematic dimensions based on the data length if some of the dimension tags are missing: `Vector guessDimensions(int volume, int width, int height, int length)`
+也有另外一种方法，能够猜出schematic文件所在的维度，它需要了解某些数据值的程度来了解是否缺少了维度标签：
+ `Vector guessDimensions(int volume, int width, int height, int length)`
 
